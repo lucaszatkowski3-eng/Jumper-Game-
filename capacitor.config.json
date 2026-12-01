@@ -1,0 +1,9 @@
+{
+  "appId": "studio.casualgames.jumpventure",
+  "appName": "Jumpventure",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#101a2b"
+  }
+}
