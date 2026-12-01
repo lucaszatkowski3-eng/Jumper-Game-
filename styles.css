@@ -494,3 +494,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 @media(max-width:700px){.topbar{padding:12px 14px}.menu-layout{grid-template-columns:1fr;padding:18px}.hero-art{min-height:170px}.hero-copy{padding:8px 0}.world-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.world-card{min-width:0}.world-thumb{width:68px;flex:0 0 68px}.world-info b{font-size:10px}.world-info em{font-size:9px}.settings-panel{padding:20px 16px}.setting-row{align-items:flex-start}.setting-row input[type=checkbox]{margin-top:5px}.game-hud{flex-wrap:wrap}.hud-right{width:100%;justify-content:space-between}.hud-world{flex:1}.level-map-head{gap:8px}.node-name{font-size:9px}}
 @media(max-width:420px){.world-grid{grid-template-columns:1fr}.world-card{min-height:78px}.world-thumb{width:78px;flex-basis:78px}.profile-name-row{align-items:stretch;flex-direction:column}.profile-name-row input{max-width:none;width:100%}.setting-row{gap:8px}.volume-control{max-width:48%}}
 @media(prefers-reduced-motion:reduce){.greeting-in .greeting-card{animation:none;opacity:1;transform:none}.greeting-orbit{animation:none}*{scroll-behavior:auto!important}}
+
+.ui-icon,.btn-icon svg,.touch-controls .ui-icon{width:19px;height:19px;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-icon svg{fill:currentColor;stroke:none;width:22px;height:22px}
+.legend-dot,.legend-diamond,.legend-lock,.legend-castle{display:inline-block;width:9px;height:9px;margin-right:5px;vertical-align:middle}
+.legend-dot{border-radius:50%;background:#83dfac}.legend-diamond{background:#f4c86c;transform:rotate(45deg)}
+.legend-lock{border:1.5px solid #9aabc1;border-radius:2px;position:relative}
+.legend-lock:before{content:"";position:absolute;width:5px;height:5px;border:1px solid #9aabc1;border-bottom:0;border-radius:5px 5px 0 0;left:0;top:-5px}
+.legend-castle{border:1.5px solid #f4c86c;border-bottom:0;clip-path:polygon(0 100%,0 35%,22% 35%,22% 0,40% 0,40% 35%,60% 35%,60% 0,78% 0,78% 35%,100% 35%,100% 100%)}
+.btn-icon,.touch-controls button{display:inline-grid;place-items:center}
