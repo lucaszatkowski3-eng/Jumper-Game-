@@ -51,7 +51,7 @@ Coordinates use a virtual **480 × 270** canvas. To add a normal level, duplicat
 
 - Current game version: **5.0.0**
 - Build date: **2026-12-01**
-- Distribution: GitHub Pages web game / installable PWA + portable Windows x64 desktop app
+- Distribution: GitHub Pages web game / installable PWA + portable Windows x64 desktop app + Android APK
 - Save data: up to eight separate local player profiles in browser storage; not synchronized between devices.
 - Offline mode: available after the first successful load and service-worker installation.
 
@@ -86,6 +86,14 @@ The web game and the Windows desktop package should be tested on real target dev
 - Falling into the void now immediately consumes all three lives and triggers Game Over.
 - Added moving platforms across all nine biomes, with stronger movement patterns in storm, ocean and cosmic routes.
 - Advanced the offline cache to jumpventure-v17.
+
+## Android app build
+
+- The Android app uses Capacitor and packages the same game files as the website and Windows app; it does not create a separate game version.
+- GitHub Actions builds an installable Android APK named `Jumpventure-5.0.0-Android.apk` on pushes to `main` that change game or Android-build files.
+- The APK is debug-signed for direct installation on Android devices. It is suitable for testing and sideloading; a Play Store release needs a separately managed private release-signing key.
+- Android app data is stored locally on the device and is separate from browser and Windows saves.
+- Android support follows Capacitor 8 requirements (Android 7 / API 24 or later).
 
 ## Windows desktop build
 
