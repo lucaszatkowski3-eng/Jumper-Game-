@@ -1,0 +1,50 @@
+{
+  "name": "jumpventure",
+  "version": "5.0.0",
+  "private": true,
+  "description": "Jumpventure — Casual Games Studio",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "build:icon": "node scripts/create-icon.cjs",
+    "dist:win": "npm run build:icon && electron-builder --win portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.1",
+    "png-to-ico": "2.1.8",
+    "sharp": "0.34.5"
+  },
+  "build": {
+    "appId": "studio.casualgames.jumpventure",
+    "productName": "Jumpventure",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "styles.css",
+      "game.js",
+      "levels.js",
+      "manifest.webmanifest",
+      "icon.svg",
+      "icon.ico",
+      "sw.js",
+      "electron/main.cjs",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "icon.ico",
+      "artifactName": "Jumpventure-5.0.0-Windows-Portable.exe"
+    },
+    "portable": {
+      "requestExecutionLevel": "user"
+    }
+  }
+}
