@@ -17,11 +17,11 @@
    const heights=world.heights[n],platforms=[[0,225,230,45]],crystals=[[105,187]],enemies=[],hazards=[],vents=[],springs=[];
    let x=230;
    for(let i=0;i<10;i++){
-    const gap=world.gaps[n]+((i*7+w*3+n)%3)*4,width=world.widths[n]+((i+w)%2)*8;
+    const difficulty=w*5+n,gap=38+difficulty*1.1+((i*7+w*3+n)%3)*3,width=130-difficulty*1.5+((i+w)%2)*7;
     x+=gap;const y=heights[i];platforms.push([x,y,width,14]);
     if(i%2===0||n>1)crystals.push([x+Math.round(width*.48),y-27-((i+w)%2)*5]);
     if(i>=1&&i%(n>=3?2:3)===0)enemies.push([x+Math.round(width*.48),y-16,x+8,x+width-24]);
-    if(i>=2&&((i+w+n)%Math.max(2,5-n))===0)hazards.push([x+Math.round(width*.62),y-9,18+(n>2?5:0),9]);
+    if(i>=2&&((i+w+n)%Math.max(2,5-n))===0)hazards.push([x+Math.round(width*.62),y-9,18+(n>2?5:0),9]);if(w>=2&&i===7)hazards.push([x+Math.round(width*.2),y-9,18,9]);if(w>=4&&i===4)hazards.push([x+Math.round(width*.7),y-9,18,9]);if(w>=3&&i===7)enemies.push([x+Math.round(width*.35),y-16,x+8,x+width-24]);
     if(world.mechanic==="springs"&&i===2+n%2)springs.push([x+width/2-14,y,28]);
     if(world.mechanic==="vents"&&i>=2&&i%3===1)vents.push([x+width/2-13,y,26,22,(i+w+n)*.37]);
     if(world.mechanic==="crystal"&&i>=3&&i%3===0)vents.push([x+width/2-12,y,24,18,(i+w+n)*.51]);
