@@ -49,7 +49,7 @@ Coordinates use a virtual **480 × 270** canvas. To add a normal level, duplicat
 
 ## Version information
 
-- Current game version: **3.1.0**
+- Current game version: **3.2.2**
 - Build date: **2026-12-01**
 - Distribution: static web game / installable PWA
 - Save data: up to eight separate local player profiles in browser storage; not synchronized between devices.
@@ -79,17 +79,25 @@ The project contains 30 level entries across six worlds. The first level of a wo
 The current project is prepared for a web release, but final real-device/browser QA and a public launch announcement should be completed by the publisher before calling it fully tested.
 
 
-## Release 3.1.0
+## Release 3.2.2
 - Expanded to six worlds and 30 distinct level layouts.
 - Progressive difficulty through narrower platforms, longer gaps, more hazards and patrol enemies.
 - Added Storm Archipelago and Crystal Catacombs with two final boss encounters.
 - Improved mobile tap behavior to prevent accidental text selection on game controls.
 
 
-## Release 3.1.0
+## Release 3.2.2
 - Added up to eight independent local player profiles on one device.
 - Each profile keeps its own level progress, unlocked worlds, collected crystal total and settings.
 - Existing single-player saves are migrated into the first profile automatically.
 - Added profile creation, switching and deletion, with a final-profile safety check.
 - Enlarged mobile controls with wider spacing, thumb-friendly positioning and improved press feedback.
-- Increased the service-worker cache version to v11.
+- Increased the service-worker cache version to v13.
+
+
+## Release 3.2.2
+- Rebuilt all 30 level routes with smoother height transitions and a more consistent difficulty curve.
+- Replaced the oversized empty finish runway with a short approach platform and a clearly defined destination island.
+- Added more deliberate finish placement and dedicated boss arenas without overlapping duplicate platforms.
+- Refined hazard and enemy placement to keep the final approach readable.
+- Updated the game version and offline cache to 3.2.2 / v13.
