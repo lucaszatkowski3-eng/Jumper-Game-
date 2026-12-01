@@ -314,3 +314,105 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .world-info em{font-size:10px;line-height:1.35}
 @media(max-width:680px){.world-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.world-card{min-height:112px}.world-thumb{min-height:76px}}
 @media(max-width:380px){.world-grid{grid-template-columns:1fr}.world-card{min-height:105px}}
+
+
+/* Release 4.2.3 — compact navigation, working world selection and bespoke controls */
+.menu{overflow-y:auto;overflow-x:hidden}
+.menu-layout{flex:1 1 auto;min-height:260px;grid-template-columns:minmax(0,1.05fr) minmax(260px,.85fr);padding-top:8px;padding-bottom:8px}
+.hero-copy{padding-bottom:8px}
+.wordmark{margin-top:16px}
+.wordmark h1{font-size:clamp(34px,5vw,64px);letter-spacing:-3px}
+.tagline{font-size:12px;line-height:1.45;margin:12px 0}
+.main-actions{gap:9px}
+.btn{min-height:46px}
+.world-section{flex:0 0 auto;padding:9px clamp(16px,3vw,42px) 10px}
+.section-head{align-items:center;margin-bottom:0}
+.section-head h2{font-size:12px;letter-spacing:.8px}
+.world-section-actions{display:flex;align-items:center;gap:14px}
+.world-grid-wrap{max-height:0;overflow:hidden;opacity:0;transition:max-height .28s ease,opacity .2s ease,margin .2s ease}
+.world-grid-wrap.expanded{max-height:min(38vh,300px);overflow-y:auto;opacity:1;margin-top:10px;padding:3px 4px 7px;overscroll-behavior:contain}
+.world-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.world-card{min-height:66px;cursor:pointer;pointer-events:auto;position:relative;z-index:2}
+.world-thumb{min-height:62px;width:34%}
+.world-info{min-width:0;gap:3px;padding:7px}
+.world-info small{font-size:8px;line-height:1.25}
+.world-info b{font-size:10px;line-height:1.2;overflow-wrap:anywhere}
+.world-info em{font-size:8px;line-height:1.25}
+.world-number{font-size:9px}
+.world-section-actions .section-side{font-size:8px;white-space:nowrap}
+.worlds-toggle{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:6px 9px;border:1px solid #8496a8;border-radius:4px;background:#1a2a40;color:#fff0c9;font:700 8px/1.2 Arial,sans-serif;letter-spacing:.5px;cursor:pointer}
+.worlds-toggle svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.worlds-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.world-card.locked{opacity:.72}
+.world-card:focus-visible{outline:3px solid #fff0a5;outline-offset:2px;z-index:4}
+.icon-btn.settings-icon,.close-btn{display:grid;place-items:center}
+.settings-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.close-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.settings-panel{width:min(500px,100%);padding:24px}
+.settings-panel h2{font-size:19px}
+.settings-group h3{font-size:10px;letter-spacing:1px}
+.setting-row b{font-size:11px}
+.setting-row small,.setting-help,.setting-info-row{font-size:9px;line-height:1.5}
+.keybind-head b,.keybind-row,.keybind-btn,.secondary-btn,.reset-btn{font-size:9px}
+.about-table{font-size:9px}
+@media(max-width:900px){.menu-layout{grid-template-columns:minmax(0,1fr) minmax(220px,.8fr);padding-left:22px;padding-right:22px}.wordmark h1{font-size:clamp(31px,5.5vw,52px)}}
+@media(max-width:680px){
+ .menu{overflow-y:auto}
+ .menu-layout{display:block;flex:0 0 auto;min-height:0;padding:8px 16px 10px}
+ .hero-art{position:absolute;right:0;top:0;width:43%;height:180px;min-height:0;opacity:.38;pointer-events:none}
+ .hero-copy{padding:0;max-width:100%}
+ .wordmark{margin-top:8px}
+ .wordmark h1{font-size:clamp(30px,8vw,46px);letter-spacing:-2px}
+ .tagline{font-size:11px;margin:8px 0}
+ .main-actions{max-width:390px}
+ .main-actions .btn{min-height:42px}
+ .hero-meta{margin-top:8px;font-size:8px}
+ .world-section{padding:8px 12px}
+ .world-grid-wrap.expanded{max-height:34vh}
+ .world-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .world-card{min-height:60px}
+ .world-thumb{min-height:56px;width:31%}
+ .world-info{padding:5px}
+ .world-info small{font-size:7px}
+ .world-info b{font-size:9px}
+ .world-info em{font-size:7px}
+ .section-side{display:none}
+ .worlds-toggle{min-height:30px}
+ .menu-footer{font-size:7px;padding:7px 12px}
+ .menu-footer span:last-child{display:none}
+}
+@media(max-height:700px) and (min-width:681px){
+ .topbar{padding-top:8px;padding-bottom:8px}
+ .menu-layout{min-height:210px}
+ .wordmark{margin-top:8px}
+ .wordmark h1{font-size:clamp(32px,4.4vw,54px)}
+ .tagline{margin:8px 0;font-size:11px}
+ .hero-art{min-height:200px}
+ .world-grid-wrap.expanded{max-height:30vh}
+}
+@media(prefers-reduced-motion:reduce){.world-grid-wrap,.worlds-toggle svg{transition:none!important}}
+/* The menu's landscape and illustration follow the last played biome. */
+#menu[data-biome="forest"]{background:linear-gradient(145deg,#294b3e 0%,#6c8c61 53%,#b4a77b 100%)}
+#menu[data-biome="desert"]{background:linear-gradient(145deg,#784d43 0%,#bd8558 53%,#e0bd85 100%)}
+#menu[data-biome="ice"]{background:linear-gradient(145deg,#31536f 0%,#719fb0 53%,#c2e0dc 100%)}
+#menu[data-biome="lava"]{background:linear-gradient(145deg,#30273f 0%,#744454 53%,#bd674d 100%)}
+#menu[data-biome="storm"]{background:linear-gradient(145deg,#2b455e 0%,#648da3 53%,#c0d7d4 100%)}
+#menu[data-biome="crystal"]{background:linear-gradient(145deg,#282e50 0%,#596a91 53%,#9dc8c2 100%)}
+#menu[data-biome="moss"]{background:linear-gradient(145deg,#344d3e 0%,#7c8b5e 53%,#b9b886 100%)}
+#menu[data-biome="ocean"]{background:linear-gradient(145deg,#123b5b 0%,#287d91 53%,#77c9c2 100%)}
+#menu[data-biome="cosmic"]{background:linear-gradient(145deg,#1c1c43 0%,#554b82 53%,#a17ca8 100%)}
+#menu[data-biome="desert"] .hero-sun{background:#fff0ae;box-shadow:0 0 55px #ffbd6b99}
+#menu[data-biome="ice"] .hero-sun{background:#e8ffff;box-shadow:0 0 55px #b8f5ff99}
+#menu[data-biome="lava"] .hero-sun{background:#ff9c5e;box-shadow:0 0 55px #ff694e99}
+#menu[data-biome="ocean"] .hero-sun{background:#b4fff0;box-shadow:0 0 55px #64e6d899}
+#menu[data-biome="cosmic"] .hero-sun{background:#ead2ff;box-shadow:0 0 55px #b68bff99}
+#menu[data-biome="desert"] .mountain-a,#menu[data-biome="desert"] .mountain-b{background:#a9684e}
+#menu[data-biome="ice"] .mountain-a,#menu[data-biome="ice"] .mountain-b{background:#668ca8}
+#menu[data-biome="lava"] .mountain-a,#menu[data-biome="lava"] .mountain-b{background:#493447}
+#menu[data-biome="ocean"] .mountain-a,#menu[data-biome="ocean"] .mountain-b{background:#235b76}
+#menu[data-biome="cosmic"] .mountain-a,#menu[data-biome="cosmic"] .mountain-b{background:#49416f}
+#menu[data-biome="desert"] .hero-tree{filter:hue-rotate(25deg) saturate(.8)}
+#menu[data-biome="ice"] .hero-tree{filter:hue-rotate(150deg) brightness(1.35)}
+#menu[data-biome="lava"] .hero-tree{filter:hue-rotate(300deg) brightness(.8)}
+#menu[data-biome="ocean"] .hero-tree{filter:hue-rotate(125deg) saturate(.7)}
+#menu[data-biome="cosmic"] .hero-tree{filter:hue-rotate(220deg) brightness(1.1)}
