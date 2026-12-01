@@ -250,3 +250,55 @@ button:disabled{filter:grayscale(.55);cursor:not-allowed}
 .menu-footer{border-top:1px solid #ffffff1c}
 @media(max-width:680px){.profile-name-list{grid-template-columns:1fr}.profile-name-row input{width:58%}.settings-group{padding:14px 12px}.game-hud{gap:7px}.hud-lives{min-width:62px}.life-heart{font-size:16px}}
 @media(prefers-reduced-motion:reduce){button,.btn,.world-card,.level-node,.life-heart{transition:none!important}}
+
+
+/* Release 4.2.2 — legibility, contrast and new region identities */
+:root{--pixel:"Trebuchet MS",Arial,sans-serif}
+body{font-family:"Trebuchet MS",Arial,sans-serif}
+.studio-logo strong,.wordmark h1{font-family:Georgia,"Trebuchet MS",serif;letter-spacing:-.045em}
+.world-info small,.world-info em,.section-side,.hero-meta,.menu-footer,.save-indicator,.profile-tools>span,.profile-tools select,.level-map-head small,.level-map-head h3,.level-map-status,.map-legend,.hud-world small,.hud-lives span,.hud-progress small,.level-banner small,.dialog-kicker,.studio-logo small,.studio-logo>span,.skip,.node-state,.node-name,.world-progress-track,.level-select-progress{font-size:clamp(10px,.72vw + 7px,12px);line-height:1.45}
+.world-info b,.section-head h2,.level-world-hero h2,.dialog h2{line-height:1.2}
+.world-info small,.world-info em,.section-side,.menu-footer,.save-indicator,.profile-tools>span,.level-map-head small,.level-map-status,.map-legend,.hud-world small,.hud-lives span,.hud-progress small,.level-banner small,.dialog-kicker,.studio-logo small,.studio-logo>span,.node-state{color:#f3f5f7;text-shadow:0 1px 2px #101a2b}
+.world-info em{font-style:normal;color:#e8edf2}
+.menu-footer{color:#f4f4ed}
+.map-legend{color:#eef2f6}
+.level-node .node-name{font-size:11px;line-height:1.25}
+.level-node .node-state{font-size:10px}
+.world-card.locked{filter:saturate(.6) brightness(.82)}
+.world-card.locked:after{content:"GESPERRT";position:absolute;right:9px;top:9px;padding:4px 7px;border-radius:4px;background:#17243a;color:#fff0c9;font:700 9px Arial,sans-serif;letter-spacing:.5px}
+.world-grid{gap:16px}
+.world-card{min-height:145px}
+.world-info{min-width:0}
+.world-info b{display:block;overflow-wrap:anywhere}
+.level-select-content{padding-bottom:24px}
+.world-switcher{gap:8px;flex-wrap:wrap}
+.world-switcher button{font:700 10px/1.35 Arial,sans-serif;padding:9px 11px;min-height:36px}
+.settings-panel,.dialog{color:#fff3d4}
+.settings-panel p,.dialog p{line-height:1.65}
+.setting-help,.about-heading p,.about-note,.settings-footer>small{color:#c1cede}
+.about-table th{color:#c0ccda}
+.setting-row small{color:#c5d0dc}
+.profile-name-meta small{color:#b6c5d6}
+.about-links span{color:#b8c5d4}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff0a8;outline-offset:3px}
+.menu[data-biome="moss"]{background:linear-gradient(145deg,#293f37 0%,#71835a 54%,#b5a77a 100%)}
+.menu[data-biome="ocean"]{background:linear-gradient(145deg,#102d50 0%,#267b91 54%,#70c6bd 100%)}
+.menu[data-biome="cosmic"]{background:linear-gradient(145deg,#171b3d 0%,#493e78 54%,#a078ad 100%)}
+.menu[data-biome="moss"] .wordmark h1 span{color:#d5e8a4}
+.menu[data-biome="ocean"] .wordmark h1 span{color:#a7fff0}
+.menu[data-biome="cosmic"] .wordmark h1 span{color:#e2c7ff}
+.level-select[data-biome="moss"] .level-world-hero{background:linear-gradient(120deg,#304d40,#71865b 68%,#b2b982)}
+.level-select[data-biome="ocean"] .level-world-hero{background:linear-gradient(120deg,#123b5b,#267b91 68%,#62c8bd)}
+.level-select[data-biome="cosmic"] .level-world-hero{background:linear-gradient(120deg,#242449,#51447e 68%,#9b78ad)}
+.level-select[data-biome="moss"] .map-scenery:before,.level-select[data-biome="moss"] .map-scenery:after{background:#778c61}
+.level-select[data-biome="ocean"] .map-scenery:before,.level-select[data-biome="ocean"] .map-scenery:after{background:#287b8a}
+.level-select[data-biome="cosmic"] .map-scenery:before,.level-select[data-biome="cosmic"] .map-scenery:after{background:#5b4b8a}
+.thumb-moss{background:linear-gradient(#587665,#c5c58b)}
+.thumb-moss:before,.thumb-moss:after{background:#73875d}.thumb-moss .thumb-hill{background:#7d9866}.thumb-moss .thumb-hill.h2{background:#536d52}.thumb-moss .thumb-tree{background:#8caa68}.thumb-moss .thumb-tree:before{background:#c2d28a}
+.thumb-ocean{background:linear-gradient(#17456b,#75c9c4)}
+.thumb-ocean:before,.thumb-ocean:after{background:#2b7e91}.thumb-ocean .thumb-hill{background:#3a8b99}.thumb-ocean .thumb-hill.h2{background:#1e607c}.thumb-ocean .thumb-tree{background:#80d9cb}.thumb-ocean .thumb-tree:before{background:#c0fff0}
+.thumb-cosmic{background:linear-gradient(#202047,#8068a2)}
+.thumb-cosmic:before,.thumb-cosmic:after{background:#3d3c70}.thumb-cosmic .thumb-hill{background:#62588e}.thumb-cosmic .thumb-hill.h2{background:#39345f}.thumb-cosmic .thumb-tree{background:#b49bdd}.thumb-cosmic .thumb-tree:before{background:#f1d7ff}
+@media(max-width:680px){.world-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.world-card{min-height:136px}.world-info b{font-size:11px}.world-info small,.world-info em{font-size:10px}.world-switcher button{font-size:10px}}
+@media(max-width:380px){.world-grid{grid-template-columns:1fr}.world-card{min-height:128px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
