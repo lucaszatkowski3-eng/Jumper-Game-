@@ -17,7 +17,7 @@
    const heights=world.heights[n],platforms=[[0,225,230,45]],crystals=[[105,187]],enemies=[],hazards=[],vents=[],springs=[];
    let x=230;
    for(let i=0;i<10;i++){
-    const difficulty=w*5+n,gap=38+difficulty*1.1+((i*7+w*3+n)%3)*3,width=130-difficulty*1.5+((i+w)%2)*7;
+    const difficulty=w*5+n,gap=38+difficulty*1.65+((i*7+w*3+n)%3)*.5,width=130-difficulty*1.5+((i+w)%2)*7;
     x+=gap;const y=heights[i];platforms.push([x,y,width,14]);
     if(i%2===0||n>1)crystals.push([x+Math.round(width*.48),y-27-((i+w)%2)*5]);
     if(i>=1&&i%(n>=3?2:3)===0)enemies.push([x+Math.round(width*.48),y-16,x+8,x+width-24]);
@@ -27,7 +27,7 @@
     if(world.mechanic==="crystal"&&i>=3&&i%3===0)vents.push([x+width/2-12,y,24,18,(i+w+n)*.51]);
     x+=width;
    }
-   const endX=x+world.gaps[n];platforms.push([endX,220,300,50]);crystals.push([endX+135,184],[endX+225,184]);
+   const endGap=38+(w*5+n)*1.65+((w+n)%3)*.5,endX=x+endGap;platforms.push([endX,220,300,50]);crystals.push([endX+135,184],[endX+225,184]);
    const goalX=endX+245;
    const level={id:world.id+"-"+String(n+1).padStart(2,"0"),world:w,title:world.names[n],subtitle:world.sub+" · Abschnitt "+(n+1),section:n+1,length:goalX+100,start:{x:28,y:180},goal:{x:goalX,y:190},platforms,crystals,enemies,hazards,vents,springs,decor:world.decor,music:world.music};
    if(world.wind)level.wind=true;if(world.slippery)level.slippery=true;if(w===5)level.gravityScale=.9;
