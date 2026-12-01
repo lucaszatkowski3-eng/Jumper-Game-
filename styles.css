@@ -27,7 +27,7 @@
 .menu[data-biome="ice"] .hero-art{filter:hue-rotate(145deg) saturate(.72) brightness(1.12)}
 .menu[data-biome="lava"] .hero-art{filter:hue-rotate(285deg) saturate(1.35) brightness(.85)}
 .menu[data-biome="desert"] .wordmark h1 span{color:#ffd08a}.menu[data-biome="ice"] .wordmark h1 span{color:#bcecff}.menu[data-biome="lava"] .wordmark h1 span{color:#ff9870}
-.world-card.locked{opacity:.55;filter:saturate(.35)}.world-card.locked:after{content:"🔒 GESPERRT";position:absolute;right:7px;top:7px;padding:4px 6px;background:#121d2cdd;color:#ffe5a8;font-size:7px;letter-spacing:.5px}
+.world-card.locked{opacity:.55;filter:saturate(.35)}.world-card.locked:after{content:"GESPERRT";position:absolute;right:7px;top:7px;padding:4px 6px;background:#121d2cdd;color:#ffe5a8;font-size:7px;letter-spacing:.5px}
 .level-select{z-index:8;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 0%,#344b63,#111b2c 72%);overflow-y:auto}
 .level-select-content{width:min(1050px,94vw);margin:0 auto;padding:10px 0 34px}
 .level-select-progress{font-size:9px;color:#cbd9e7;letter-spacing:1px}
