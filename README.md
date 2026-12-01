@@ -79,7 +79,23 @@ The project contains 45 level entries across nine worlds. The first level of a w
 The web game and the Windows desktop package should be tested on real target devices before being described as fully QA-certified.
 
 
-## Release 5.0.0\n- Reworked the complete interface with a consistent readable type system, responsive spacing and custom vector UI symbols instead of emoji glyphs.\n- Added nine original procedural world music themes generated locally with Web Audio; music and sound effects have separate controls.\n- Rebuilt layered sound effects and added an animated, visual-only “Hallo, [Name]!” greeting when a profile name changes (no speech output).\n- Falling into the void now immediately consumes all three lives and triggers Game Over.\n- Added moving platforms across all nine biomes, with stronger movement patterns in storm, ocean and cosmic routes.\n- Advanced the offline cache to jumpventure-v17.\n\n## Windows desktop build\n\n- The Windows version wraps the same `index.html`, `styles.css`, `game.js` and `levels.js` files in Electron; gameplay and levels are not forked.\n- GitHub Actions builds a portable x64 executable named `Jumpventure-5.0.0-Windows-Portable.exe` on pushes to `main` that change game or desktop-build files.\n- The workflow publishes the executable to the GitHub Release `v5.0.0`; it can also be started manually from the Actions tab.\n- No installer or administrator permission is required. Windows SmartScreen may still show an unknown-publisher warning because the executable is not code-signed.\n- Desktop and browser saves are stored separately on the device. The GitHub Pages version remains available as an independent backup.\n\n## Release history
+## Release 5.0.0
+- Reworked the complete interface with a consistent readable type system, responsive spacing and custom vector UI symbols instead of emoji glyphs.
+- Added nine original procedural world music themes generated locally with Web Audio; music and sound effects have separate controls.
+- Rebuilt layered sound effects and added an animated, visual-only “Hallo, [Name]!” greeting when a profile name changes (no speech output).
+- Falling into the void now immediately consumes all three lives and triggers Game Over.
+- Added moving platforms across all nine biomes, with stronger movement patterns in storm, ocean and cosmic routes.
+- Advanced the offline cache to jumpventure-v17.
+
+## Windows desktop build
+
+- The Windows version wraps the same `index.html`, `styles.css`, `game.js` and `levels.js` files in Electron; gameplay and levels are not forked.
+- GitHub Actions builds a portable x64 executable named `Jumpventure-5.0.0-Windows-Portable.exe` on pushes to `main` that change game or desktop-build files.
+- The workflow publishes the executable to the GitHub Release `v5.0.0`; it can also be started manually from the Actions tab.
+- No installer or administrator permission is required. Windows SmartScreen may still show an unknown-publisher warning because the executable is not code-signed.
+- Desktop and browser saves are stored separately on the device. The GitHub Pages version remains available as an independent backup.
+
+## Release history
 
 ### 2.2.1
 - Expanded the game to six worlds and 30 distinct level layouts.
