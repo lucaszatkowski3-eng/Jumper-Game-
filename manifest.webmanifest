@@ -1,0 +1,12 @@
+{
+  "name": "Jumpventure — Casual Games Studio",
+  "short_name": "Jumpventure",
+  "description": "Ein Platformer-Abenteuer von Casual Games Studio.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07131f",
+  "theme_color": "#07131f",
+  "icons": []
+}
