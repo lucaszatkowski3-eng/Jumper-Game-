@@ -44,7 +44,7 @@ Each level defines:
 
 Coordinates use a virtual **480 × 270** canvas. To add a normal level, duplicate a level object, give it a unique `id`, update its geometry and insert it into the array. Keep `world` between 0 and 3 to select its biome. The renderer, physics, HUD, controls and save system are shared.
 
-## Version information\n\n- Current game version: **1.2.0**\n- Build date: **2026-12-01**\n- Distribution: static web game / installable PWA\n- Save data: browser-local storage; it is not synchronized between devices.\n- Offline mode: available after the first successful load and service-worker installation.\n\n## Files
+## Version information\n\n- Current game version: **2.2.1**\n- Build date: **2026-12-01**\n- Distribution: static web game / installable PWA\n- Save data: browser-local storage; it is not synchronized between devices.\n- Offline mode: available after the first successful load and service-worker installation.\n\n## Files
 
 - `index.html` — screens and interface structure
 - `styles.css` — responsive visual design
@@ -64,3 +64,10 @@ No external images, fonts, libraries or backend services are required.
 5. Publish the release URL and version notes. This repository is a static web game; no server or account system is required.
 
 The current project includes 20 level entries across four worlds. The first level of a world is available when that world is unlocked; each following level opens after completing the previous one. Finish all five levels to unlock the next world. Progress is stored locally in the browser.\n\nThe current project is prepared for a web release, but final real-device/browser QA and a public launch announcement should be completed by the publisher before calling it fully tested.
+
+
+## Release 2.2.1
+- Expanded to six worlds and 30 distinct level layouts.
+- Progressive difficulty through narrower platforms, longer gaps, more hazards and patrol enemies.
+- Added Storm Archipelago and Crystal Catacombs with two final boss encounters.
+- Improved mobile tap behavior to prevent accidental text selection on game controls.
