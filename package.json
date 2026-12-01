@@ -7,7 +7,8 @@
   "scripts": {
     "build:icon": "node scripts/create-icon.cjs",
     "dist:win": "npm run build:icon && electron-builder --win portable --x64 --publish never",
-    "build:android:icons": "node scripts/create-android-icons.cjs"
+    "build:android:icons": "node scripts/create-android-icons.cjs",
+    "prepare:android:web": "node scripts/prepare-android-web.cjs"
   },
   "devDependencies": {
     "electron": "45.5.0",
