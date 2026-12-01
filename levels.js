@@ -24,7 +24,7 @@
    for(let i=0;i<10;i++){
     const variation=((i*7+w*3+n*5)%5)-2;
     const gap=40+difficulty*.78+variation*.65;
-    const width=Math.max(84,126-difficulty*.72+((i%3)-1)*2);
+    const width=135-difficulty+((i%3)-1)*2;
     x+=gap;
     const y=clamp(heights[i],lastY-22,lastY+20);
     platforms.push([Math.round(x),y,Math.round(width),14]);
