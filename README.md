@@ -20,8 +20,8 @@ Enable GitHub Pages in **Settings → Pages → Deploy from a branch → main �
 
 - Studio intro, animated title screen and responsive interface
 - Pixel-art rendering with idle, run, jump, fall, landing, hurt and blink poses
-- Six visually distinct worlds: forest, desert, ice, lava, storm archipelago and crystal catacombs
-- 30 distinct playable sections: five progressively harder levels in each world
+- Nine visually distinct worlds: forest, desert, ice, lava, storm archipelago, crystal catacombs, moss ruins, deep-sea trench and star wilderness
+- 45 distinct playable sections: five progressively harder levels in each world, with a continuous difficulty curve across all nine worlds
 - Unlockable world journey: finish all five levels in a region to unlock the next
 - Interactive level map with completion states and a world-themed main menu
 - Different biome mechanics: forest bounce pads, desert and storm wind, slippery ice and crystals, timed lava vents
@@ -34,7 +34,7 @@ Enable GitHub Pages in **Settings → Pages → Deploy from a branch → main �
 
 ## Adding levels
 
-Level content is kept separate in **`levels.js`**. The engine reads one level object per entry in `window.JUMPVENTURE_LEVELS`. The library currently contains 30 entries across six worlds.
+Level content is kept separate in **`levels.js`**. The engine reads one level object per entry in `window.JUMPVENTURE_LEVELS`. The library currently contains 45 entries across nine worlds.
 
 Each level defines:
 - `id`, `world`, `title`, `subtitle`, `length`
@@ -45,11 +45,11 @@ Each level defines:
 - `hazards`: arrays of `[x, y, width, height]`
 - Optional biome data such as `springs`, `wind`, `slippery`, `vents`, `gravityScale` or `boss`
 
-Coordinates use a virtual **480 × 270** canvas. To add a normal level, duplicate a level object, give it a unique `id`, update its geometry and insert it into the array. Keep `world` between 0 and 5 to select its biome. The renderer, physics, HUD, controls and save system are shared.
+Coordinates use a virtual **480 × 270** canvas. To add a normal level, duplicate a level object, give it a unique `id`, update its geometry and insert it into the array. Keep `world` between 0 and 8 to select its biome. The renderer, physics, HUD, controls and save system are shared.
 
 ## Version information
 
-- Current game version: **4.1.1**
+- Current game version: **4.2.2**
 - Build date: **2026-12-01**
 - Distribution: static web game / installable PWA
 - Save data: up to eight separate local player profiles in browser storage; not synchronized between devices.
@@ -74,7 +74,7 @@ No external images, fonts, libraries or backend services are required.
 4. Check the browser console and network panel for failed assets before announcing the release.
 5. Publish the release URL and version notes. This repository is a static web game; no server or account system is required.
 
-The project contains 30 level entries across six worlds. The first level of a world is available when that world is unlocked; each following level opens after completing the previous one. Finish all five levels to unlock the next world. Progress is stored locally in the browser.
+The project contains 45 level entries across nine worlds. The first level of a world is available when that world is unlocked; each following level opens after completing the previous one. Finish all five levels to unlock the next world. Progress is stored locally in the browser.
 
 The current project is prepared for a web release, but final real-device/browser QA and a public launch announcement should be completed by the publisher before calling it fully tested.
 
@@ -104,3 +104,13 @@ The current project is prepared for a web release, but final real-device/browser
 - Game Over occurs only after all three hearts are empty. Restarting then begins the level from its beginning.
 - Settings now display the active offline service-worker cache identifier.
 - Updated offline cache to jumpventure-v14.
+
+
+### 4.2.2
+- Expanded the adventure from six to nine worlds and from 30 to 45 playable levels.
+- Added Moss Ruins, Deep-Sea Trench and Star Wilderness, each with a distinct palette, scenery and level identity.
+- Rebalanced platform spacing and widths so difficulty rises across all 45 levels without making late-game jumps physically unreasonable.
+- Increased enemy pressure gradually and added a final astral guardian encounter.
+- Improved text size, contrast, focus visibility, responsive world cards and world navigation.
+- Refined reduced-motion behavior and advanced the offline cache to `jumpventure-v15`.
+- Updated the settings version display and release information.
