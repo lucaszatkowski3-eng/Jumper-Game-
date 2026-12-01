@@ -142,7 +142,10 @@ for(const v of (level.vents||[])){R(v.x,v.y,v.w,4,"#5a3441");if(v.active){for(le
 for(const h of level.hazards){for(let x=h.x;x<h.x+h.w;x+=10)poly([[x,h.y+h.h],[x+4,h.y],[x+8,h.y+h.h]],b.hazard)}
 for(const c of level.crystals){if(c.taken)continue;const y=c.y+Math.sin(c.phase)*2.5;R(c.x-2,y-6,5,12,b.accent);R(c.x-5,y-2,10,5,"#fff5cf");R(c.x-1,y-4,2,8,"#fff")}
 for(const e of level.enemies){if(!e.alive)continue;const x=Math.round(e.x),y=Math.round(e.y),s=Math.sin(frame*.2+e.phase)*1.5;R(x+2,y+4+s,13,10,b.enemy);R(x,y+8+s,17,7,b.enemy);R(x+3,y+1+s,4,5,"#fff0c9");R(x+11,y+1+s,4,5,"#fff0c9");R(x+4,y+3+s,2,3,"#28334a");R(x+12,y+3+s,2,3,"#28334a");R(x+2,y+15+s,4,2,"#28334a");R(x+12,y+15+s,4,2,"#28334a")}
-const gx=level.goal.x;R(gx,level.goal.y-55,4,55,"#29364b");R(gx+4,level.goal.y-53,29,18,b.accent);R(gx+4,level.goal.y-35,21,3,"#fff0c9");R(gx-8,level.goal.y,26,4,"#29364b");
+const gx=level.goal.x,gy=level.goal.y,pulse=.5+Math.sin(frame*.09)*.5;
+R(gx-12,gy-5,58,5,"#29364b");R(gx-9,gy-49,6,49,b.rock);R(gx+33,gy-49,6,49,b.rock);R(gx-13,gy-55,56,7,b.accent);R(gx-8,gy-60,8,6,"#fff0c9");R(gx+34,gy-60,8,6,"#fff0c9");
+R(gx-3,gy-44,34,39,"#17263d");R(gx,gy-41,28,36,b.kind==="lava"?"#713e52":b.kind==="crystal"?"#397c85":b.kind==="ice"?"#477f9b":b.kind==="desert"?"#9b684e":b.kind==="storm"?"#466f88":"#3e795f");
+ctx.globalAlpha=.25+.2*pulse;R(gx+5,gy-37,18,28,b.accent);ctx.globalAlpha=1;R(gx+11,gy-34,5,23,"#fff0c9");R(gx+20,gy-28,3,13,b.accent);R(gx-15,gy-7,62,3,"#29364b");
 for(const q of particles){ctx.globalAlpha=Math.max(0,q.life/q.max);R(q.x,q.y,q.size,q.size,q.color)}ctx.globalAlpha=1;if(player.alive)hero(player);ctx.restore()}
 function draw(){ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);drawWorld()}
 function loop(t){if(state!=="game"||paused)return;const dt=Math.min(MAX_DT,(t-last)/1000||.016);last=t;frame++;update(dt);if(settings.shake&&shake>0)shake=Math.max(0,shake-24*dt);else if(!settings.shake)shake=0;if(settings.shake&&shake){ctx.save();ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);draw();ctx.restore()}else draw();raf=requestAnimationFrame(loop)}
