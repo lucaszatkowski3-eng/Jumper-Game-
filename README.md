@@ -25,6 +25,8 @@ Enable GitHub Pages in **Settings → Pages → Deploy from a branch → main �
 - Collectible crystals, patrolling enemies, hazards, goal flags and completion screens
 - Keyboard with customizable bindings, automatic/manual touch controls and basic gamepad support
 - Local save data and settings; no server or Firebase
+- Configurable sound volume, reduced-motion mode and optional camera shake
+- Final-world boss encounter with a dedicated castle arena
 - Generated sound effects and offline cache
 
 ## Adding levels
@@ -42,7 +44,7 @@ Each level defines:
 
 Coordinates use a virtual **480 × 270** canvas. To add a normal level, duplicate a level object, give it a unique `id`, update its geometry and insert it into the array. Keep `world` between 0 and 3 to select its biome. The renderer, physics, HUD, controls and save system are shared.
 
-## Version information\n\n- Current game version: **1.1.0**\n- Build date: **2026-12-01**\n- Distribution: static web game / installable PWA\n- Save data: browser-local storage; it is not synchronized between devices.\n- Offline mode: available after the first successful load and service-worker installation.\n\n## Files
+## Version information\n\n- Current game version: **1.2.0**\n- Build date: **2026-12-01**\n- Distribution: static web game / installable PWA\n- Save data: browser-local storage; it is not synchronized between devices.\n- Offline mode: available after the first successful load and service-worker installation.\n\n## Files
 
 - `index.html` — screens and interface structure
 - `styles.css` — responsive visual design
