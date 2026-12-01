@@ -42,7 +42,7 @@ Each level defines:
 
 Coordinates use a virtual **480 × 270** canvas. To add a normal level, duplicate a level object, give it a unique `id`, update its geometry and insert it into the array. Keep `world` between 0 and 3 to select its biome. The renderer, physics, HUD, controls and save system are shared.
 
-## Files
+## Version information\n\n- Current game version: **1.1.0**\n- Build date: **2026-12-01**\n- Distribution: static web game / installable PWA\n- Save data: browser-local storage; it is not synchronized between devices.\n- Offline mode: available after the first successful load and service-worker installation.\n\n## Files
 
 - `index.html` — screens and interface structure
 - `styles.css` — responsive visual design
