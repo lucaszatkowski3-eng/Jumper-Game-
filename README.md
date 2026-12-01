@@ -29,7 +29,7 @@ Enable GitHub Pages in **Settings → Pages → Deploy from a branch → main �
 - Keyboard with customizable bindings, automatic/manual touch controls and basic gamepad support
 - Up to eight local player profiles with separate progress, crystals and settings; no server or Firebase
 - Configurable sound volume, reduced-motion mode and optional camera shake
-- Two end-boss encounters with dedicated arenas and health bars
+- Three end-boss encounters with dedicated arenas and health bars
 - Generated sound effects and offline cache
 
 ## Adding levels
