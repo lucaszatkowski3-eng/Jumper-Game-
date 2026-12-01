@@ -1,0 +1,63 @@
+name: Build Jumpventure for Windows
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "styles.css"
+      - "game.js"
+      - "levels.js"
+      - "manifest.webmanifest"
+      - "icon.svg"
+      - "sw.js"
+      - "electron/**"
+      - "scripts/**"
+      - "package.json"
+      - ".github/workflows/build-windows.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install build dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build portable Windows executable
+        run: npm run dist:win
+
+      - name: Upload executable as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Jumpventure-5.0.0-Windows
+          path: dist/Jumpventure-5.0.0-Windows-Portable.exe
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish Windows download
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v5.0.0
+          target_commitish: main
+          name: Jumpventure 5.0.0 — Windows
+          body: |
+            Portable Windows build of Jumpventure 5.0.0.
+            Download the EXE, save it locally and double-click to play.
+            The GitHub Pages web version remains available as a separate backup.
+          files: dist/Jumpventure-5.0.0-Windows-Portable.exe
+          overwrite_files: true
+          fail_on_unmatched_files: true
+          make_latest: true
