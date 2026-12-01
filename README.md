@@ -20,7 +20,7 @@ Enable GitHub Pages in **Settings → Pages → Deploy from a branch → main �
 
 - Studio intro, animated title screen and responsive interface
 - Pixel-art rendering with idle, run, jump, fall, landing, hurt and blink poses
-- Four visually distinct biomes: forest, desert, ice and lava
+- Four visually distinct biomes: forest, desert, ice and lava\n- 20 playable sections: five progressive levels in each of four worlds\n- Unlockable world journey: finish all five levels in a region to unlock the next\n- Interactive level map with completion states and a world-themed main menu
 - Different biome mechanics: forest bounce pads, desert wind, slippery ice and timed lava vents
 - Collectible crystals, patrolling enemies, hazards, goal flags and completion screens
 - Keyboard with customizable bindings, automatic/manual touch controls and basic gamepad support
@@ -61,4 +61,4 @@ No external images, fonts, libraries or backend services are required.
 4. Check the browser console and network panel for failed assets before announcing the release.
 5. Publish the release URL and version notes. This repository is a static web game; no server or account system is required.
 
-The current project is prepared for a web release, but final real-device/browser QA and a public launch announcement should be completed by the publisher before calling it fully tested.
+The current project includes 20 level entries across four worlds. The first level of a world is available when that world is unlocked; each following level opens after completing the previous one. Finish all five levels to unlock the next world. Progress is stored locally in the browser.\n\nThe current project is prepared for a web release, but final real-device/browser QA and a public launch announcement should be completed by the publisher before calling it fully tested.
