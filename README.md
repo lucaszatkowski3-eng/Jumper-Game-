@@ -27,7 +27,7 @@ Enable GitHub Pages in **Settings → Pages → Deploy from a branch → main �
 - Different biome mechanics: forest bounce pads, desert and storm wind, slippery ice and crystals, timed lava vents
 - Collectible crystals, patrolling enemies, hazards, goal flags and completion screens
 - Keyboard with customizable bindings, automatic/manual touch controls and basic gamepad support
-- Local save data and settings; no server or Firebase
+- Up to eight local player profiles with separate progress, crystals and settings; no server or Firebase
 - Configurable sound volume, reduced-motion mode and optional camera shake
 - Two end-boss encounters with dedicated arenas and health bars
 - Generated sound effects and offline cache
@@ -49,10 +49,10 @@ Coordinates use a virtual **480 × 270** canvas. To add a normal level, duplicat
 
 ## Version information
 
-- Current game version: **2.2.1**
+- Current game version: **3.1.0**
 - Build date: **2026-12-01**
 - Distribution: static web game / installable PWA
-- Save data: browser-local storage; it is not synchronized between devices.
+- Save data: up to eight separate local player profiles in browser storage; not synchronized between devices.
 - Offline mode: available after the first successful load and service-worker installation.
 
 ## Files
@@ -74,13 +74,22 @@ No external images, fonts, libraries or backend services are required.
 4. Check the browser console and network panel for failed assets before announcing the release.
 5. Publish the release URL and version notes. This repository is a static web game; no server or account system is required.
 
-The current project includes 20 level entries across four worlds. The first level of a world is available when that world is unlocked; each following level opens after completing the previous one. Finish all five levels to unlock the next world. Progress is stored locally in the browser.
+The project contains 30 level entries across six worlds. The first level of a world is available when that world is unlocked; each following level opens after completing the previous one. Finish all five levels to unlock the next world. Progress is stored locally in the browser.
 
 The current project is prepared for a web release, but final real-device/browser QA and a public launch announcement should be completed by the publisher before calling it fully tested.
 
 
-## Release 2.2.1
+## Release 3.1.0
 - Expanded to six worlds and 30 distinct level layouts.
 - Progressive difficulty through narrower platforms, longer gaps, more hazards and patrol enemies.
 - Added Storm Archipelago and Crystal Catacombs with two final boss encounters.
 - Improved mobile tap behavior to prevent accidental text selection on game controls.
+
+
+## Release 3.1.0
+- Added up to eight independent local player profiles on one device.
+- Each profile keeps its own level progress, unlocked worlds, collected crystal total and settings.
+- Existing single-player saves are migrated into the first profile automatically.
+- Added profile creation, switching and deletion, with a final-profile safety check.
+- Enlarged mobile controls with wider spacing, thumb-friendly positioning and improved press feedback.
+- Increased the service-worker cache version to v11.
