@@ -1,94 +1,110 @@
 (() => {
-'use strict';
-const $=id=>document.getElementById(id),canvas=$('gameCanvas'),ctx=canvas.getContext('2d',{alpha:false});
-const saveKey='jumpventure-save-v2';
-const worlds=[
- {name:'GRÜNE HÖHEN',subtitle:'DIE VERLORENE WALDROUTE',sky:['#72b8c0','#c1dfb2'],far:'#8bbd9a',mid:'#477e65',ground:'#39704d',top:'#9bd477',rock:'#755d4d',accent:'#ffe17c',hazard:'#b74d4b',enemy:'#dc9364',kind:'forest'},
- {name:'SANDMEER',subtitle:'DAS FLÜSTERN DER DÜNEN',sky:['#edaa68','#f9d79b'],far:'#d9a16c',mid:'#c07c52',ground:'#a85f42',top:'#e6b866',rock:'#89513e',accent:'#fff0a0',hazard:'#9d4c3f',enemy:'#9d604d',kind:'desert'},
- {name:'FROSTGIPFEL',subtitle:'DURCH DEN EWIGEN WINTER',sky:['#5c91bd','#c3e8ed'],far:'#9bc7d7',mid:'#5e94b4',ground:'#47718e',top:'#c6eff0',rock:'#526b88',accent:'#b4fff3',hazard:'#6a9ec0',enemy:'#8aabd0',kind:'ice'},
- {name:'GLUTKERN',subtitle:'AM RAND DES FEUERMEERS',sky:['#342d51','#a34f53'],far:'#70465a',mid:'#56384e',ground:'#3b3047',top:'#e77a4b',rock:'#29283d',accent:'#ffd06b',hazard:'#ff8b38',enemy:'#b35a4d',kind:'lava'}
+"use strict";
+const $=id=>document.getElementById(id),canvas=$("gameCanvas"),ctx=canvas.getContext("2d",{alpha:false});
+const W=480,H=270,GRAVITY=1050,MAX_DT=.032,STORE="jumpventure-save-v3";
+const BIOMES=[
+ {name:"GRÜNE HÖHEN",sub:"DER RUF DES WALDES",sky:["#70b5bf","#d0dcae"],far:"#91b69a",mid:"#527e68",near:"#315c4d",ground:"#765b45",top:"#9acb70",rock:"#59483e",accent:"#ffe18b",enemy:"#c77c58",hazard:"#d85c52",kind:"forest"},
+ {name:"SANDMEER",sub:"DAS FLÜSTERN DER DÜNEN",sky:["#e9a46c","#f7d29a"],far:"#e1b17c",mid:"#c78b61",near:"#a9654d",ground:"#a85e42",top:"#e8bd71",rock:"#78483c",accent:"#fff0a5",enemy:"#9c5e4d",hazard:"#91483d",kind:"desert"},
+ {name:"FROSTGIPFEL",sub:"DURCH DEN EWIGEN WINTER",sky:["#5e91b8","#d2eff0"],far:"#a8d1d9",mid:"#6e9db5",near:"#47758e",ground:"#68899a",top:"#d3f0e9",rock:"#49677e",accent:"#c1fff6",enemy:"#799ebd",hazard:"#6ca8c5",kind:"ice"},
+ {name:"GLUTKERN",sub:"AM RAND DES FEUERMEERS",sky:["#342d50","#b35a54"],far:"#795064",mid:"#5a3b54",near:"#382d42",ground:"#493847",top:"#ed8150",rock:"#282638",accent:"#ffd06b",enemy:"#b95b4d",hazard:"#ff9146",kind:"lava"}
 ];
-let save=loadSave(),settings={sound:true,effects:true,touch:true,...save.settings},state='intro',worldIndex=0,world=null,player=null,camera=0,coins=0,keys={},touch={},particles=[],shake=0,paused=false,frame=0,last=0,raf=0,audio=null;
-const W=640,H=360,GRAVITY=1150;
-function loadSave(){try{return JSON.parse(localStorage.getItem(saveKey))||{totalCoins:0,best:1,unlocked:1,settings:{}}}catch{return{totalCoins:0,best:1,unlocked:1,settings:{}}}}
-function persist(){save.settings=settings;localStorage.setItem(saveKey,JSON.stringify(save))}
-function show(name){['intro','menu','game','settings'].forEach(k=>$(k).classList.toggle('hidden',k!==name));state=name}
-function sound(freq=440,duration=.08,type='square',volume=.025){if(!settings.sound)return;try{audio||=new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.setValueAtTime(freq,audio.currentTime);g.gain.setValueAtTime(volume,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration)}catch{}}
-function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.floor(r.width*d));canvas.height=Math.max(1,Math.floor(r.height*d));ctx.imageSmoothingEnabled=false}
-new ResizeObserver(resize).observe(canvas);
-function makeStars(){for(let i=0;i<65;i++){const e=document.createElement('i');e.className='intro-star';e.style.left=Math.random()*100+'%';e.style.top=Math.random()*100+'%';e.style.setProperty('--d',(1+Math.random()*2)+'s');e.style.animationDelay=(-Math.random()*3)+'s';$('introStars').append(e)}}
-makeStars();
-function enterMenu(){ $('intro').classList.add('fade');setTimeout(()=>{show('menu');updateMenu()},600)}
-$('skipIntro').onclick=enterMenu;setTimeout(()=>{if(state==='intro')enterMenu()},3500);
-function updateMenu(){$('menuCoins').textContent=String(save.totalCoins).padStart(3,'0');$('menuBest').textContent=String(save.best).padStart(2,'0')}
-document.querySelectorAll('.world-card').forEach(card=>card.addEventListener('click',()=>{worldIndex=Number(card.dataset.world);document.querySelectorAll('.world-card').forEach(c=>c.classList.toggle('selected',c===card));sound(520,.06)}));
-$('settingsOpen').onclick=()=>{show('settings');$('soundSetting').checked=settings.sound;$('effectsSetting').checked=settings.effects;$('touchSetting').checked=settings.touch};
-$('settingsClose').onclick=()=>{show('menu');updateMenu()};
-$('soundSetting').onchange=e=>{settings.sound=e.target.checked;persist()};
-$('effectsSetting').onchange=e=>{settings.effects=e.target.checked;persist()};
-$('touchSetting').onchange=e=>{settings.touch=e.target.checked;$('game').classList.toggle('touch-hidden',!settings.touch);persist()};
-$('resetSave').onclick=()=>{if(confirm('Wirklich alle Fortschritte und Kristalle löschen?')){save={totalCoins:0,best:1,unlocked:1,settings};persist();show('menu');updateMenu()}};
-function buildWorld(index){const biome=worlds[index],platforms=[];let x=0,y=310,seed=1337+index*91;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};while(x<2400){const w=120+Math.floor(rand()*95);platforms.push({x,y,w,h:20});x+=w+42+Math.floor(rand()*32);y=Math.max(218,Math.min(310,y+(rand()-.52)*62));y=Math.round(y/10)*10}platforms.push({x:2400,y:310,w:260,h:20});const crystals=[];for(const p of platforms){for(let cx=p.x+38;cx<p.x+p.w-12;cx+=55+Math.floor(rand()*25)){if(rand()>.16)crystals.push({x:cx,y:p.y-30-rand()*12,taken:false,bob:rand()*6})}}
-const enemies=platforms.filter((p,i)=>i>1&&i%3===1).map((p,i)=>({x:p.x+p.w*.55,y:p.y-22,min:p.x+15,max:p.x+p.w-30,v:(i%2?1:-1)*(25+rand()*22),alive:true}));
-const hazards=[];platforms.forEach((p,i)=>{if(i>2&&i%5===3)hazards.push({x:p.x+p.w*.48,y:p.y-7,w:18,h:7})});
-return{biome,index,length:2660,platforms,crystals,enemies,hazards,decor:Array.from({length:90},()=>({x:rand()*2660,y:rand()*250,s:2+Math.floor(rand()*5),phase:rand()*6}))}}
-function startGame(){const biome=worlds[worldIndex];world=buildWorld(worldIndex);coins=0;camera=0;particles=[];paused=false;player={x:34,y:250,vx:0,vy:0,w:18,h:27,ground:false,face:1,anim:0,pose:'idle',poseTime:0,invuln:0,land:0,alive:true,coyote:0};$('coinCount').textContent='000';$('sectionNumber').textContent='01';$('levelProgress').style.width='0%';$('pauseOverlay').classList.add('hidden');$('gameOverOverlay').classList.add('hidden');$('completeOverlay').classList.add('hidden');$('game').classList.toggle('touch-hidden',!settings.touch);$('pauseButton').focus({preventScroll:true});show('game');resize();toast(biome.name,biome.subtitle);last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
-$('playButton').onclick=startGame;$('continueButton').onclick=startGame;
-function toast(a,b){const el=$('levelToast');el.innerHTML=a+'<span>'+b+'</span>';el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300)}
-function pause(){if(state!=='game'||!player?.alive)return;paused=true;$('pauseOverlay').classList.remove('hidden');sound(260,.12)}
-$('pauseButton').onclick=pause;$('resumeButton').onclick=()=>{$('pauseOverlay').classList.add('hidden');paused=false;last=performance.now();raf=requestAnimationFrame(loop)};
-$('restartButton').onclick=startGame;$('retryButton').onclick=startGame;
-function backMenu(){show('menu');updateMenu()}
-$('exitButton').onclick=backMenu;$('gameOverMenu').onclick=backMenu;$('completeMenu').onclick=backMenu;
-$('nextButton').onclick=()=>{worldIndex=(worldIndex+1)%worlds.length;document.querySelectorAll('.world-card').forEach(c=>c.classList.toggle('selected',Number(c.dataset.world)===worldIndex));startGame()};
-function gameOver(){if(!player.alive)return;player.alive=false;player.pose='hurt';shake=7;sound(100,.3,'sawtooth',.045);setTimeout(()=>$('gameOverOverlay').classList.remove('hidden'),420)}
-function complete(){paused=true;save.unlocked=Math.max(save.unlocked,worldIndex+2);save.best=Math.max(save.best,worldIndex+1);persist();sound(660,.1);setTimeout(()=>{$('completeText').textContent='Du hast '+coins+' Kristalle in '+worlds[worldIndex].name+' gesammelt.';$('completeOverlay').classList.remove('hidden')},350)}
-function burst(x,y,color,n=8){if(!settings.effects)return;for(let i=0;i<n;i++)particles.push({x,y,vx:(Math.random()-.5)*100,vy:-Math.random()*100,life:.35+Math.random()*.4,color,size:1+Math.floor(Math.random()*3)})}
-function move(dt){if(paused||!player.alive)return;const left=keys.ArrowLeft||keys.KeyA||touch.left,right=keys.ArrowRight||keys.KeyD||touch.right,jump=keys.Space||keys.ArrowUp||keys.KeyW||keys.KeyZ||touch.jump;
-const wasGround=player.ground;if(left){player.vx-=900*dt;player.face=-1}else if(right){player.vx+=900*dt;player.face=1}else player.vx*=Math.pow(.001,dt);player.vx=Math.max(-155,Math.min(155,player.vx));
-if(jump&&(player.ground||player.coyote>0)){player.vy=-410;player.ground=false;player.coyote=0;player.pose='jump';player.poseTime=0;sound(360,.08);burst(player.x+9,player.y+25,'#f3e5a5',4)}
-player.vy=Math.min(620,player.vy+GRAVITY*dt);const oldY=player.y;player.x+=player.vx*dt;player.y+=player.vy*dt;player.ground=false;
-for(const p of world.platforms){if(player.x+player.w>p.x&&player.x<p.x+p.w&&oldY+player.h<=p.y+4&&player.y+player.h>=p.y&&player.vy>=0){player.y=p.y-player.h;player.vy=0;player.ground=true}}
-if(player.ground&&!wasGround){player.land=.16;burst(player.x+9,player.y+26,'#d7e3bb',5);sound(145,.035,'triangle',.012)}if(!player.ground&&wasGround)player.coyote=.09;else player.coyote=Math.max(0,player.coyote-dt);
-player.x=Math.max(0,Math.min(world.length-player.w,player.x));if(player.y>440)gameOver();
-for(const c of world.crystals){c.bob+=dt*4;if(!c.taken&&Math.abs(player.x+9-c.x)<15&&Math.abs(player.y+13-(c.y+Math.sin(c.bob)*3))<21){c.taken=true;coins++;save.totalCoins++;persist();$('coinCount').textContent=String(coins).padStart(3,'0');sound(760,.08,'sine');burst(c.x,c.y,'#fff09a',9)}}
-for(const e of world.enemies){if(!e.alive)continue;e.x+=e.v*dt;if(e.x<e.min||e.x>e.max)e.v*=-1;if(player.invuln<=0&&player.x+player.w>e.x&&player.x<e.x+18&&player.y+player.h>e.y&&player.y<e.y+20){if(player.vy>70&&player.y+player.h<e.y+12){e.alive=false;player.vy=-265;sound(190,.1);burst(e.x+9,e.y,'#ffcb7a',10)}else{player.invuln=1.2;player.vx=player.x<e.x?-180:180;player.vy=-210;player.pose='hurt';player.poseTime=0;shake=5;sound(120,.15,'sawtooth',.04)}}}
-for(const h of world.hazards){if(player.x+player.w>h.x&&player.x<h.x+h.w&&player.y+player.h>h.y&&player.y<h.y+h.h&&player.invuln<=0){player.invuln=.9;player.vy=-190;player.vx=-player.face*125;shake=4}}
-if(player.invuln>0)player.invuln-=dt;player.anim+=dt*Math.abs(player.vx);player.poseTime+=dt;if(player.land>0)player.land-=dt;
-if(!player.ground)player.pose=player.vy<0?'jump':'fall';else if(player.land>0)player.pose='land';else if(Math.abs(player.vx)>12)player.pose='run';else player.pose='idle';
-camera=Math.max(0,Math.min(world.length-W,player.x-W*.36));$('levelProgress').style.width=Math.min(100,player.x/world.length*100)+'%';
-for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=250*dt;p.life-=dt}particles=particles.filter(p=>p.life>0);if(player.x>world.length-100)complete()}
-function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
-function pixelCharacter(p){const x=Math.round(p.x),y=Math.round(p.y),run=Math.floor(p.anim*11)%4,air=p.pose==='jump'||p.pose==='fall',land=p.pose==='land',blink=p.pose==='hurt'&&Math.floor(frame/3)%2===0;ctx.save();if(p.invuln>0&&Math.floor(frame/4)%2===0)ctx.globalAlpha=.35;ctx.translate(x+9,y);if(p.face<0)ctx.scale(-1,1);
-const airFrame=Math.floor(p.poseTime*9)%3;const legA=air?(p.pose==='jump'?[-3,-1,1][airFrame]:[1,2,0][airFrame]):land?2:[0,1,3,1][run],legB=air?(p.pose==='jump'?[1,2,0][airFrame]:[-1,1,2][airFrame]):land?2:[2,0,1,3][run],arm=p.pose==='jump'?[4,3,5][airFrame]:p.pose==='fall'?[-1,1,0][airFrame]:[0,2,0,-2][run];
-rect(-6,5,12,10,'#24445a');rect(-5,3,10,9,'#e7a36f');rect(-6,0,12,5,'#3b2e49');rect(-8,3,4,3,'#3b2e49');rect(4,3,4,3,'#3b2e49');
-rect(-3,6,2,2,'#fff3c9');rect(3,6,2,2,'#fff3c9');if(!blink){rect(-2,7,2,3,'#26324b');rect(3,7,2,3,'#26324b')}else rect(-2,8,2,1,'#26324b');
-rect(-6,13+(p.pose==='idle'&&Math.floor(p.poseTime*3)%4===0?-1:0),12,8,'#59bd83');rect(-7,14,2,6,'#397b65');rect(5,14,2,6,'#397b65');rect(-7,14+arm,3,6,'#e7a36f');rect(5,14-arm,3,6,'#e7a36f');rect(-6,20,12,3,'#304d69');
-rect(-5,22+legA,4,4,'#e7a36f');rect(1,22+legB,4,4,'#e7a36f');rect(-6,25+legA,5,2,'#43354b');rect(1,25+legB,6,2,'#43354b');
-rect(-7,1,14,2,'#f6d16f');rect(-5,-2,10,3,'#f6d16f');rect(-2,-3,4,2,'#fff0ae');
-if(p.pose==='jump'){rect(-10,10,3,4,'#e7a36f');rect(7,8,3,4,'#e7a36f')}ctx.restore()}
-function drawSky(){const b=world.biome,g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,b.sky[0]);g.addColorStop(1,b.sky[1]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-if(b.kind==='forest'){rect(500,35,34,34,'#ffe5a0');rect(508,27,18,8,'#ffe5a0');for(let i=0;i<7;i++){const x=((i*125-camera*.12)%850+850)%850-90;rect(x,120,18,150,'#47785f');rect(x-16,108,50,45,'#4d8c68');rect(x-10,92,38,35,'#5ca576')}}
-else if(b.kind==='desert'){rect(490,38,44,44,'#fff0b0');rect(498,30,28,8,'#fff0b0');for(let i=0;i<5;i++){const x=((i*170-camera*.1)%900+900)%900-90;rect(x,175,110,45,'#d39b66');rect(x+15,165,78,10,'#e8b47a')}}
-else if(b.kind==='ice'){rect(485,35,40,40,'#d9fbff');for(let i=0;i<70;i++){const x=(i*97+Math.floor(frame*.08))%640,y=(i*53)%210;rect(x,y,2,2,'#e5ffff')}}
-else{rect(488,35,40,40,'#ffb05d');rect(482,29,52,6,'#ffb05d');for(let i=0;i<6;i++){const x=((i*125-camera*.13)%820+820)%820-80;rect(x,120,90,90,'#644057');rect(x+25,90,40,35,'#75445a');rect(x+38,76,15,20,'#b95d50')}}
-const far=world.biome.far,mid=world.biome.mid;for(let i=-1;i<7;i++){let x=((i*150-camera*.17)%900+900)%900-150;ctx.fillStyle=far;ctx.beginPath();ctx.moveTo(x,245);ctx.lineTo(x+65,130+(i%3)*15);ctx.lineTo(x+155,245);ctx.fill();x=((i*190-camera*.3)%1100+1100)%1100-180;ctx.fillStyle=mid;ctx.beginPath();ctx.moveTo(x,285);ctx.lineTo(x+75,175+(i%2)*18);ctx.lineTo(x+180,285);ctx.fill()}
+let save=loadSave(),settings={sound:true,effects:true,touch:true,...save.settings},state="intro",worldIndex=0,level=null,player=null,camera=0,coins=0,keys={},touch={},particles=[],frame=0,last=0,raf=0,paused=false,shake=0,audio=null,elapsed=0,jumpWasDown=false,gamepadJumpWasDown=false;
+function loadSave(){try{return JSON.parse(localStorage.getItem(STORE))||{totalCoins:0,unlocked:0,best:0,lastWorld:0,settings:{}}}catch{return{totalCoins:0,unlocked:0,best:0,lastWorld:0,settings:{}}}}
+function persist(){save.settings=settings;try{localStorage.setItem(STORE,JSON.stringify(save))}catch{}}
+function show(name){["intro","menu","game","settings"].forEach(k=>$(k).classList.toggle("hidden",k!==name));state=name}
+function sound(freq=440,duration=.08,type="square",volume=.022){if(!settings.sound)return;try{audio||=new(window.AudioContext||window.webkitAudioContext)();if(audio.state==="suspended")audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.setValueAtTime(freq,audio.currentTime);g.gain.setValueAtTime(volume,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration)}catch{}}
+function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d));ctx.imageSmoothingEnabled=false}
+if("ResizeObserver"in window)new ResizeObserver(resize).observe(canvas);else window.addEventListener("resize",resize);
+function updateMenu(){$("menuCoins").textContent=String(save.totalCoins).padStart(3,"0");$("continueButton").style.opacity=save.best>=0&&save.lastWorld!==undefined?".95":".65"}
+function stars(){for(let i=0;i<55;i++){const e=document.createElement("i");e.className="intro-star";e.style.left=Math.random()*100+"%";e.style.top=Math.random()*100+"%";e.style.animationDelay=(-Math.random()*3)+"s";$("introStars").append(e)}}
+stars();
+let introTimer=setTimeout(enterMenu,3200);
+function enterMenu(){if(state!=="intro")return;clearTimeout(introTimer);show("menu");updateMenu()}
+$("skipIntro").onclick=enterMenu;$("intro").addEventListener("pointerdown",enterMenu);
+window.addEventListener("keydown",e=>{if(state==="intro"&&e.code!=="Tab"){enterMenu();return}if(["ArrowLeft","ArrowRight","ArrowUp","Space"].includes(e.code))e.preventDefault();keys[e.code]=true;if(e.code==="Escape"&&state==="game"){if(paused)resume();else pause()}});
+window.addEventListener("keyup",e=>{keys[e.code]=false});
+window.addEventListener("blur",()=>{keys={};touch={};if(state==="game"&&!paused)pause()});
+document.querySelectorAll(".world-card").forEach(card=>card.addEventListener("click",()=>{worldIndex=Number(card.dataset.world);document.querySelectorAll(".world-card").forEach(c=>c.classList.toggle("selected",c===card));sound(520,.06)}));
+$("settingsOpen").onclick=()=>{show("settings");$("soundSetting").checked=settings.sound;$("effectsSetting").checked=settings.effects;$("touchSetting").checked=settings.touch};
+$("settingsClose").onclick=()=>{show("menu");updateMenu()};
+$("soundSetting").onchange=e=>{settings.sound=e.target.checked;persist()};
+$("effectsSetting").onchange=e=>{settings.effects=e.target.checked;persist()};
+$("touchSetting").onchange=e=>{settings.touch=e.target.checked;$("game").classList.toggle("touch-hidden",!settings.touch);persist()};
+$("resetSave").onclick=()=>{if(confirm("Wirklich alle Kristalle und Fortschritte löschen?")){save={totalCoins:0,unlocked:0,best:0,lastWorld:0,settings};persist();show("menu");updateMenu()}};
+function startGame(index=worldIndex){worldIndex=index;level=structuredClone(window.JUMPVENTURE_LEVELS[worldIndex]);const biome=BIOMES[worldIndex];coins=0;camera=0;particles=[];paused=false;elapsed=0;frame=0;shake=0;jumpWasDown=false;player={x:level.start.x,y:level.start.y,vx:0,vy:0,w:13,h:22,face:1,ground:false,coyote:0,buffer:0,invuln:0,pose:"idle",poseTime:0,anim:0,land:0,alive:true};level.platforms=level.platforms.map(([x,y,w,h])=>({x,y,w,h}));level.crystals=level.crystals.map(([x,y])=>({x,y,taken:false,phase:(x%31)/5}));level.enemies=level.enemies.map(([x,y,min,max],i)=>({x,y,min,max,baseX:x,v:(i%2?1:-1)*36,alive:true,phase:i}));level.hazards=level.hazards.map(([x,y,w,h])=>({x,y,w,h}));level.decor=Array.from({length:95},(_,i)=>({x:(i*173+37)%level.length,y:25+(i*67)%165,size:2+(i%4),phase:i*.7}));$("coinCount").textContent="000";$("hudWorldNo").textContent="WELT "+String(index+1).padStart(2,"0");$("hudWorldName").textContent=biome.name;$("levelProgress").style.width="0%";$("progressPercent").textContent="0%";["pauseOverlay","gameOverOverlay","completeOverlay"].forEach(id=>$(id).classList.add("hidden"));$("game").classList.toggle("touch-hidden",!settings.touch);show("game");resize();toast(biome.name,level.title);last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);save.lastWorld=index;persist()}
+$("playButton").onclick=()=>startGame(worldIndex);$("continueButton").onclick=()=>startGame(save.lastWorld??worldIndex);
+function toast(a,b){const el=$("levelToast");el.innerHTML="<small>WELT "+String(worldIndex+1).padStart(2,"0")+" · ABSCHNITT 01</small><b>"+a+"</b>";el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2200)}
+function pause(){if(state!=="game"||!player?.alive||paused)return;paused=true;$("pauseOverlay").classList.remove("hidden");sound(260,.12)}
+function resume(){$("pauseOverlay").classList.add("hidden");paused=false;last=performance.now();raf=requestAnimationFrame(loop)}
+$("pauseButton").onclick=pause;$("resumeButton").onclick=resume;$("restartButton").onclick=()=>startGame(worldIndex);$("retryButton").onclick=()=>startGame(worldIndex);
+function backMenu(){cancelAnimationFrame(raf);show("menu");updateMenu()}
+$("exitButton").onclick=backMenu;$("gameOverMenu").onclick=backMenu;$("completeMenu").onclick=backMenu;
+$("nextButton").onclick=()=>{if(worldIndex<BIOMES.length-1)startGame(worldIndex+1);else backMenu()};
+function gameOver(){if(!player.alive)return;player.alive=false;player.pose="hurt";shake=8;sound(100,.3,"sawtooth",.04);setTimeout(()=>$("gameOverOverlay").classList.remove("hidden"),400)}
+function complete(){if(paused)return;paused=true;save.unlocked=Math.max(save.unlocked,worldIndex+1);save.best=Math.max(save.best,worldIndex+1);persist();sound(680,.13,"triangle",.04);$("completeText").textContent="Du hast "+BIOMES[worldIndex].name+" gemeistert. Ein weiterer Teil deiner Reise ist geschafft.";$("resultCoins").textContent=coins;$("resultTime").textContent=formatTime(elapsed);$("nextButton").innerHTML=worldIndex===3?"ZURÜCK ZUM MENÜ <b>↗</b>":"NÄCHSTE WELT <b>→</b>";setTimeout(()=>$("completeOverlay").classList.remove("hidden"),300)}
+function formatTime(s){const n=Math.floor(s);return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
+function burst(x,y,color,n=8){if(!settings.effects)return;for(let i=0;i<n;i++)particles.push({x,y,vx:(Math.random()-.5)*95,vy:-25-Math.random()*100,life:.35+Math.random()*.45,max:.8,color,size:1+Math.floor(Math.random()*3)})}
+function overlaps(a,b){return a.x+a.w>b.x&&a.x<b.x+b.w&&a.y+a.h>b.y&&a.y<b.y+b.h}
+function inputState(){let left=keys.ArrowLeft||keys.KeyA||touch.left,right=keys.ArrowRight||keys.KeyD||touch.right,jump=keys.Space||keys.ArrowUp||keys.KeyW||keys.KeyZ||touch.jump;let gp=navigator.getGamepads?.()[0];if(gp){left=left||gp.axes[0]<-.35||gp.buttons[14]?.pressed;right=right||gp.axes[0]>.35||gp.buttons[15]?.pressed;jump=jump||gp.buttons[0]?.pressed||gp.buttons[1]?.pressed||gp.buttons[12]?.pressed}return{left,right,jump}}
+function update(dt){if(paused||!player.alive)return;elapsed+=dt;const input=inputState(),p=player,wasGround=p.ground;
+if(input.left){p.vx-=900*dt;p.face=-1}else if(input.right){p.vx+=900*dt;p.face=1}else p.vx*=Math.pow(.0007,dt);
+p.vx=Math.max(-158,Math.min(158,p.vx));
+if(input.jump&&!jumpWasDown)p.buffer=.13;jumpWasDown=input.jump;p.buffer=Math.max(0,p.buffer-dt);
+if(p.buffer>0&&(p.ground||p.coyote>0)){p.vy=-410;p.ground=false;p.coyote=0;p.buffer=0;p.pose="jump";p.poseTime=0;sound(350,.09,"square",.018);burst(p.x+6,p.y+21,BIOMES[worldIndex].accent,5)}
+p.vy=Math.min(620,p.vy+GRAVITY*dt);const oldY=p.y;p.x+=p.vx*dt;p.y+=p.vy*dt;p.ground=false;
+for(const plat of level.platforms){if(p.x+p.w>plat.x&&p.x<plat.x+plat.w&&oldY+p.h<=plat.y+5&&p.y+p.h>=plat.y&&p.vy>=0){p.y=plat.y-p.h;p.vy=0;p.ground=true}}
+if(p.ground&&!wasGround){p.land=.14;burst(p.x+6,p.y+21,"#e4dfbd",4);sound(145,.035,"triangle",.009)}
+if(!p.ground&&wasGround)p.coyote=.11;else p.coyote=Math.max(0,p.coyote-dt);
+p.x=Math.max(0,Math.min(level.length-p.w,p.x));if(p.y>H+70){gameOver();return}
+for(const c of level.crystals){c.phase+=dt*4;if(!c.taken&&Math.abs(p.x+6-c.x)<13&&Math.abs(p.y+10-(c.y+Math.sin(c.phase)*2.5))<17){c.taken=true;coins++;save.totalCoins++;persist();$("coinCount").textContent=String(coins).padStart(3,"0");sound(760,.08,"sine",.025);burst(c.x,c.y,"#fff0a5",9)}}
+for(const e of level.enemies){if(!e.alive)continue;e.x+=e.v*dt;if(e.x<e.min||e.x>e.max){e.x=Math.max(e.min,Math.min(e.max,e.x));e.v*=-1}const box={x:e.x,y:e.y,w:17,h:15};if(p.invuln<=0&&overlaps(p,box)){if(p.vy>55&&p.y+p.h<e.y+10){e.alive=false;p.vy=-255;sound(180,.1);burst(e.x+8,e.y,"#ffc778",11)}else{p.invuln=1.1;p.vx=p.x<e.x?-180:180;p.vy=-205;p.pose="hurt";p.poseTime=0;shake=5;sound(115,.16,"sawtooth",.035)}}}
+for(const h of level.hazards){if(overlaps(p,h)&&p.invuln<=0){p.invuln=.9;p.vy=-220;p.vx=-p.face*140;shake=5;sound(100,.1,"sawtooth",.02);burst(p.x+6,p.y+12,BIOMES[worldIndex].hazard,7)}}
+if(p.invuln>0)p.invuln-=dt;p.anim+=dt*Math.abs(p.vx);p.poseTime+=dt;if(p.land>0)p.land-=dt;
+if(!p.ground)p.pose=p.vy<0?"jump":"fall";else if(p.land>0)p.pose="land";else if(Math.abs(p.vx)>14)p.pose="run";else p.pose="idle";
+camera=Math.max(0,Math.min(level.length-W,p.x-W*.36));const percent=Math.min(100,Math.floor(p.x/(level.length-50)*100));$("levelProgress").style.width=percent+"%";$("progressPercent").textContent=percent+"%";
+for(const q of particles){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=230*dt;q.life-=dt}particles=particles.filter(q=>q.life>0);
+if(p.x+p.w>level.goal.x)complete()}
+function R(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),Math.ceil(w),Math.ceil(h))}
+function poly(points,color){ctx.fillStyle=color;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill()}
+function background(){const b=BIOMES[worldIndex],g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,b.sky[0]);g.addColorStop(1,b.sky[1]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+if(b.kind==="forest"){R(390,28,34,34,"#ffe7a5");R(398,20,18,8,"#ffe7a5");for(let i=0;i<8;i++){const x=((i*103-camera*.12)%620+620)%620-50;R(x,120,13,100,"#47755e");R(x-13,101,39,45,i%2?"#4d8c68":"#5b9b70");R(x-8,86,29,30,"#6aaa75")}}
+if(b.kind==="desert"){R(390,28,39,39,"#fff0b0");for(let i=0;i<5;i++){const x=((i*145-camera*.1)%650+650)%650-60;poly([[x,200],[x+65,155],[x+145,200]],i%2?"#d39b6d":"#e4b47d");R(x+24,166,45,3,"#f1cb8b")}}
+if(b.kind==="ice"){R(395,30,31,31,"#e4ffff");for(let i=0;i<75;i++){const x=(i*83+Math.floor(frame*.25))%480,y=(i*47)%180;R(x,y,1,1,"#eaffff")}}
+if(b.kind==="lava"){R(390,28,39,39,"#ffb45e");R(383,22,53,6,"#ffb45e");for(let i=0;i<7;i++){const x=((i*111-camera*.12)%650+650)%650-60;poly([[x,205],[x+45,115+(i%3)*16],[x+110,205]],i%2?"#70465a":"#59394f");R(x+42,110,5,12,"#b85c50")}}
+const far=b.far,mid=b.mid,near=b.near;
+for(let i=-1;i<7;i++){let x=((i*130-camera*.13)%700+700)%700-100;poly([[x,224],[x+54,125+(i%3)*12],[x+140,224]],far);x=((i*175-camera*.27)%800+800)%800-100;poly([[x,244],[x+67,158+(i%2)*12],[x+170,244]],mid)}
+if(b.kind==="forest"){for(let i=0;i<8;i++){let x=((i*94-camera*.38)%580+580)%580-40;R(x,166,9,83,"#684b3e");poly([[x-17,176],[x+4,123],[x+25,176]],near);poly([[x-13,151],[x+4,104],[x+21,151]],"#39765a")}}
+if(b.kind==="desert"){for(let i=0;i<5;i++){let x=((i*155-camera*.25)%700+700)%700-50;R(x,188,4,36,"#9d6349");R(x-5,184,14,4,"#d9aa70");R(x-2,177,4,8,"#64804e");R(x+3,180,4,5,"#64804e")}}
+if(b.kind==="ice"){for(let i=0;i<7;i++){let x=((i*99-camera*.32)%580+580)%580-30;poly([[x,210],[x+22,125],[x+39,210]],"#d5eff0");poly([[x+10,170],[x+22,125],[x+29,170]],"#f4ffff")}}
+if(b.kind==="lava"){for(let i=0;i<7;i++){let x=((i*102-camera*.3)%600+600)%600-30;poly([[x,212],[x+25,132],[x+49,212]],"#493347");R(x+18,136,4,10,"#ed7850");R(x+12,146,3,7,"#ffb45e")}}
 }
-function drawPlatform(p){const b=world.biome,x=p.x,y=p.y;rect(x,y,p.w,p.h,b.rock);rect(x,y,p.w,5,b.top);rect(x,y+5,p.w,2,b.ground);for(let xx=x+8;xx<x+p.w-5;xx+=13){rect(xx,y+10,5,3,b.ground);rect(xx+5,y+15,4,2,'#17243b55')}if(b.kind==='forest'){for(let xx=x+7;xx<x+p.w;xx+=25){rect(xx,y-3,3,3,'#d5e7a0')}}if(b.kind==='ice'){for(let xx=x+8;xx<x+p.w-5;xx+=22){rect(xx,y+2,7,2,'#eaffff')}}if(b.kind==='lava'){for(let xx=x+8;xx<x+p.w;xx+=29){rect(xx,y-3,8,3,'#ffb34e')}}}
-function drawWorld(){drawSky();ctx.save();ctx.translate(-Math.floor(camera),0);
-for(const d of world.decor){if(d.x<camera-20||d.x>camera+W+20)continue;const x=Math.floor(d.x),y=Math.floor(d.y);if(world.biome.kind==='forest'){rect(x,y,2,d.s+3,'#345e4b');rect(x-3,y-2,8,5,'#6cae76')}else if(world.biome.kind==='desert'){rect(x,y,2,d.s+5,'#a85f42');rect(x-3,y+1,8,2,'#e2b56c')}else if(world.biome.kind==='ice'){rect(x,y,2,d.s+4,'#e2ffff');rect(x-2,y+2,6,2,'#8dc9df')}else{rect(x,y,3,d.s+3,'#f7a15a');rect(x-2,y+3,7,2,'#ffcb68')}}
-for(const p of world.platforms)drawPlatform(p);
-for(const h of world.hazards){for(let x=h.x;x<h.x+h.w;x+=6){ctx.fillStyle=world.biome.hazard;ctx.beginPath();ctx.moveTo(x,h.y+h.h);ctx.lineTo(x+3,h.y);ctx.lineTo(x+6,h.y+h.h);ctx.fill()}}
-for(const c of world.crystals){if(c.taken)continue;const cy=c.y+Math.sin(c.bob)*3,x=c.x;rect(x-2,cy-5,5,10,world.biome.accent);rect(x-4,cy-2,9,5,'#fff4c2');rect(x-1,cy-3,2,6,'#ffffff')}
-for(const e of world.enemies){if(!e.alive)continue;const x=Math.round(e.x),y=Math.round(e.y),w=world.biome.enemy;rect(x+2,y+5,14,12,w);rect(x,y+9,18,8,w);rect(x+3,y+2,4,5,'#fff0c4');rect(x+11,y+2,4,5,'#fff0c4');rect(x+4,y+4,2,3,'#29314a');rect(x+12,y+4,2,3,'#29314a');rect(x+2,y+17,5,3,'#29314a');rect(x+12,y+17,5,3,'#29314a')}
-const gx=world.length-90;rect(gx,220,4,90,'#29334e');rect(gx+4,222,38,20,world.biome.accent);rect(gx+4,242,27,5,'#fff0c4');rect(gx-10,310,30,5,'#26334e');
-for(const p of particles){ctx.globalAlpha=Math.max(0,p.life);rect(p.x,p.y,p.size,p.size,p.color)}ctx.globalAlpha=1;
-if(player.alive)pixelCharacter(player);ctx.restore()}
-function draw(){drawWorld()}
-function loop(t){if(state!=='game'||paused)return;const dt=Math.min(.035,(t-last)/1000||.016);last=t;frame++;move(dt);if(shake>0)shake=Math.max(0,shake-25*dt);ctx.save();if(shake)ctx.translate(Math.round((Math.random()-.5)*shake),Math.round((Math.random()-.5)*shake));ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);draw();ctx.restore();raf=requestAnimationFrame(loop)}
-window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','Space'].includes(e.code))e.preventDefault();keys[e.code]=true;if(e.code==='Escape'&&state==='game')paused?$('resumeButton').click():pause()});
-window.addEventListener('keyup',e=>keys[e.code]=false);window.addEventListener('blur',()=>{keys={};touch={};if(state==='game'&&!paused)pause()});
-document.querySelectorAll('[data-control]').forEach(btn=>{const key=btn.dataset.control,down=e=>{e.preventDefault();touch[key]=true;try{btn.setPointerCapture(e.pointerId)}catch{}},up=e=>{e.preventDefault();touch[key]=false};btn.addEventListener('pointerdown',down);btn.addEventListener('pointerup',up);btn.addEventListener('pointercancel',up);btn.addEventListener('lostpointercapture',up)});
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-show('intro');
+function platform(p){const b=BIOMES[worldIndex];R(p.x,p.y+5,p.w,p.h,b.rock);R(p.x,p.y,p.w,5,b.top);R(p.x,p.y+5,p.w,2,b.ground);for(let x=p.x+7;x<p.x+p.w-5;x+=15){R(x,p.y+11,5,3,b.ground);R(x+6,p.y+17,4,2,"#17223866")}
+if(b.kind==="forest"){for(let x=p.x+5;x<p.x+p.w;x+=25){R(x,p.y-3,3,3,"#d8e9a2");R(x+5,p.y-2,2,2,"#d8e9a2")}}
+if(b.kind==="desert"){for(let x=p.x+8;x<p.x+p.w;x+=29){R(x,p.y+8,7,2,"#d99b60")}}
+if(b.kind==="ice"){for(let x=p.x+8;x<p.x+p.w-5;x+=23){R(x,p.y+1,8,2,"#f1ffff");R(x+3,p.y+7,2,5,"#9fcbd7")}}
+if(b.kind==="lava"){for(let x=p.x+8;x<p.x+p.w;x+=28){R(x,p.y-3,8,3,"#ffb15e");R(x+2,p.y-6,3,3,"#ffda78")}}}
+function hero(p){const run=Math.floor(p.anim*10)%4,air=p.pose==="jump"||p.pose==="fall",af=Math.floor(p.poseTime*8)%3,legA=air?(p.pose==="jump"?[-3,-1,1][af]:[1,2,0][af]):p.pose==="land"?2:[0,2,4,1][run],legB=air?(p.pose==="jump"?[1,2,0][af]:[-1,1,2][af]):p.pose==="land"?2:[3,0,1,4][run],arm=air?(p.pose==="jump"?-4:3):[0,2,0,-2][run],blink=p.pose==="hurt"&&Math.floor(frame/4)%2===0;
+ctx.save();ctx.translate(Math.round(p.x+6),Math.round(p.y));if(p.face<0)ctx.scale(-1,1);if(p.invuln>0&&Math.floor(frame/4)%2===0)ctx.globalAlpha=.4;
+R(-5,5,10,12,"#2c4050");R(-5,3,10,9,"#e7a16d");R(-6,0,12,5,"#4a3548");R(-8,3,4,3,"#4a3548");R(4,3,4,3,"#4a3548");
+if(!blink){R(-2,7,2,3,"#29334b");R(3,7,2,3,"#29334b")}else R(-2,8,2,1,"#29334b");
+R(-5,13,10,8,"#58bb82");R(-6,14,2,5,"#34795e");R(4,14,2,5,"#34795e");R(-7,14+arm,3,5,"#e7a16d");R(5,14-arm,3,5,"#e7a16d");R(-5,20,10,3,"#344b68");
+R(-4,22+legA,3,4,"#e7a16d");R(1,22+legB,3,4,"#e7a16d");R(-5,25+legA,5,2,"#49374a");R(1,25+legB,5,2,"#49374a");
+R(-7,1,14,2,"#f6d36e");R(-5,-2,10,3,"#f6d36e");R(-2,-3,4,2,"#fff2b0");R(-7,12,14,3,"#e45f55");R(4,14,7,3,"#e45f55");
+if(p.pose==="jump"){R(-9,8,3,4,"#e7a16d");R(6,7,3,4,"#e7a16d")}ctx.restore()}
+function drawWorld(){const b=BIOMES[worldIndex];background();ctx.save();ctx.translate(-Math.floor(camera),0);
+for(const d of level.decor){if(d.x<camera-15||d.x>camera+W+15)continue;const x=Math.floor(d.x),y=Math.floor(d.y);if(b.kind==="forest"){R(x,y,2,d.size+4,"#345f4c");R(x-3,y-3,8,5,d.phase%2?"#6da979":"#7bb37b")}
+else if(b.kind==="desert"){R(x,y,2,d.size+5,"#9f6549");R(x-3,y+1,8,2,"#e2b875")}
+else if(b.kind==="ice"){R(x,y,2,d.size+4,"#eaffff");R(x-2,y+2,6,2,"#94c9dc")}
+else{R(x,y,3,d.size+4,"#f19a58");R(x-2,y+3,7,2,"#ffc66d")}}
+for(const p of level.platforms)platform(p);
+for(const h of level.hazards){for(let x=h.x;x<h.x+h.w;x+=7)poly([[x,h.y+h.h],[x+3,h.y],[x+6,h.y+h.h]],b.hazard)}
+for(const c of level.crystals){if(c.taken)continue;const y=c.y+Math.sin(c.phase)*2.5;R(c.x-2,y-6,5,12,b.accent);R(c.x-5,y-2,10,5,"#fff5cf");R(c.x-1,y-4,2,8,"#fff")}
+for(const e of level.enemies){if(!e.alive)continue;const x=Math.round(e.x),y=Math.round(e.y),s=Math.sin(frame*.2+e.phase)*1.5;R(x+2,y+4+s,13,10,b.enemy);R(x,y+8+s,17,7,b.enemy);R(x+3,y+1+s,4,5,"#fff0c9");R(x+11,y+1+s,4,5,"#fff0c9");R(x+4,y+3+s,2,3,"#28334a");R(x+12,y+3+s,2,3,"#28334a");R(x+2,y+15+s,4,2,"#28334a");R(x+12,y+15+s,4,2,"#28334a")}
+const gx=level.goal.x;R(gx,level.goal.y-55,4,55,"#29364b");R(gx+4,level.goal.y-53,29,18,b.accent);R(gx+4,level.goal.y-35,21,3,"#fff0c9");R(gx-8,level.goal.y,26,4,"#29364b");
+for(const q of particles){ctx.globalAlpha=Math.max(0,q.life/q.max);R(q.x,q.y,q.size,q.size,q.color)}ctx.globalAlpha=1;if(player.alive)hero(player);ctx.restore()}
+function draw(){ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);drawWorld()}
+function loop(t){if(state!=="game"||paused)return;const dt=Math.min(MAX_DT,(t-last)/1000||.016);last=t;frame++;update(dt);if(shake>0)shake=Math.max(0,shake-24*dt);if(shake){ctx.save();ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);draw();ctx.restore()}else draw();raf=requestAnimationFrame(loop)}
+document.querySelectorAll("[data-control]").forEach(btn=>{const key=btn.dataset.control,down=e=>{e.preventDefault();touch[key]=true;try{btn.setPointerCapture(e.pointerId)}catch{}},up=e=>{e.preventDefault();touch[key]=false};btn.addEventListener("pointerdown",down);btn.addEventListener("pointerup",up);btn.addEventListener("pointercancel",up);btn.addEventListener("lostpointercapture",up)});
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+show("intro");
 })();
