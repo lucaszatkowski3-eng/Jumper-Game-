@@ -69,10 +69,10 @@ if(p.x+p.w>level.goal.x)complete()}
 function R(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),Math.ceil(w),Math.ceil(h))}
 function poly(points,color){ctx.fillStyle=color;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill()}
 function background(){const b=BIOMES[worldIndex],g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,b.sky[0]);g.addColorStop(1,b.sky[1]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-if(b.kind==="forest"){R(390,28,34,34,"#ffe7a5");R(398,20,18,8,"#ffe7a5");for(let i=0;i<8;i++){const x=((i*103-camera*.12)%620+620)%620-50;R(x,120,13,100,"#47755e");R(x-13,101,39,45,i%2?"#4d8c68":"#5b9b70");R(x-8,86,29,30,"#6aaa75")}}
-if(b.kind==="desert"){R(390,28,39,39,"#fff0b0");for(let i=0;i<5;i++){const x=((i*145-camera*.1)%650+650)%650-60;poly([[x,200],[x+65,155],[x+145,200]],i%2?"#d39b6d":"#e4b47d");R(x+24,166,45,3,"#f1cb8b")}}
-if(b.kind==="ice"){R(395,30,31,31,"#e4ffff");for(let i=0;i<75;i++){const x=(i*83+Math.floor(frame*.25))%480,y=(i*47)%180;R(x,y,1,1,"#eaffff")}}
-if(b.kind==="lava"){R(390,28,39,39,"#ffb45e");R(383,22,53,6,"#ffb45e");for(let i=0;i<7;i++){const x=((i*111-camera*.12)%650+650)%650-60;poly([[x,205],[x+45,115+(i%3)*16],[x+110,205]],i%2?"#70465a":"#59394f");R(x+42,110,5,12,"#b85c50")}}
+if(b.kind==="forest"){R(390,28,34,34,"#ffe7a5");R(398,20,18,8,"#ffe7a5");for(let i=0;i<4;i++){const x=((i*177-camera*.12)%650+650)%650-50;R(x,120,13,100,"#47755e");R(x-13,101,39,45,i%2?"#4d8c68":"#5b9b70");R(x-8,86,29,30,"#6aaa75")}}
+if(b.kind==="desert"){R(390,28,39,39,"#fff0b0");for(let i=0;i<3;i++){const x=((i*225-camera*.1)%700+700)%700-60;poly([[x,200],[x+65,155],[x+145,200]],i%2?"#d39b6d":"#e4b47d");R(x+24,166,45,3,"#f1cb8b")}}
+if(b.kind==="ice"){R(395,30,31,31,"#e4ffff");for(let i=0;i<28;i++){const x=(i*83+Math.floor(frame*.25))%480,y=(i*47)%180;R(x,y,1,1,"#eaffff")}}
+if(b.kind==="lava"){R(390,28,39,39,"#ffb45e");R(383,22,53,6,"#ffb45e");for(let i=0;i<4;i++){const x=((i*170-camera*.12)%700+700)%700-60;poly([[x,205],[x+45,115+(i%3)*16],[x+110,205]],i%2?"#70465a":"#59394f");R(x+42,110,5,12,"#b85c50")}}
 const far=b.far,mid=b.mid,near=b.near;
 for(let i=-1;i<7;i++){let x=((i*130-camera*.13)%700+700)%700-100;poly([[x,224],[x+54,125+(i%3)*12],[x+140,224]],far);x=((i*175-camera*.27)%800+800)%800-100;poly([[x,244],[x+67,158+(i%2)*12],[x+170,244]],mid)}
 if(b.kind==="forest"){for(let i=0;i<8;i++){let x=((i*94-camera*.38)%580+580)%580-40;R(x,166,9,83,"#684b3e");poly([[x-17,176],[x+4,123],[x+25,176]],near);poly([[x-13,151],[x+4,104],[x+21,151]],"#39765a")}}
