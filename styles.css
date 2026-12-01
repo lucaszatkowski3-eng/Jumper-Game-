@@ -302,3 +302,15 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 @media(max-width:680px){.world-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.world-card{min-height:136px}.world-info b{font-size:11px}.world-info small,.world-info em{font-size:10px}.world-switcher button{font-size:10px}}
 @media(max-width:380px){.world-grid{grid-template-columns:1fr}.world-card{min-height:128px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Main menu now accommodates the expanded world library without clipping */
+.menu{overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable}
+.world-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.world-card{min-height:116px}
+.world-thumb{min-height:82px}
+.world-info{justify-content:center}
+.world-info small{font-size:10px;line-height:1.35}
+.world-info b{font-size:clamp(10px,.8vw + 7px,13px);line-height:1.25}
+.world-info em{font-size:10px;line-height:1.35}
+@media(max-width:680px){.world-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.world-card{min-height:112px}.world-thumb{min-height:76px}}
+@media(max-width:380px){.world-grid{grid-template-columns:1fr}.world-card{min-height:105px}}
