@@ -49,7 +49,7 @@ Coordinates use a virtual **480 × 270** canvas. To add a normal level, duplicat
 
 ## Version information
 
-- Current game version: **4.2.2**
+- Current game version: **4.2.3**
 - Build date: **2026-12-01**
 - Distribution: static web game / installable PWA
 - Save data: up to eight separate local player profiles in browser storage; not synchronized between devices.
@@ -112,5 +112,14 @@ The current project is prepared for a web release, but final real-device/browser
 - Rebalanced platform spacing and widths so difficulty rises across all 45 levels without making late-game jumps physically unreasonable.
 - Increased enemy pressure gradually and added a final astral guardian encounter.
 - Improved text size, contrast, focus visibility, responsive world cards and world navigation.
-- Refined reduced-motion behavior and advanced the offline cache to `jumpventure-v15`.
+- Refined reduced-motion behavior and advanced the offline cache to `jumpventure-v16`.
 - Updated the settings version display and release information.
+
+
+### 4.2.3
+- Fixed world selection: every world card now opens its region map; locked regions can be previewed, while locked levels remain unplayable until unlocked.
+- Added a compact, collapsible world overview so the main menu actions remain accessible.
+- Main menu colors and landscape now follow the last played world.
+- Replaced decorative settings and close glyphs with custom inline vector icons.
+- Reduced excessive interface sizing and refined responsive spacing and text hierarchy.
+- Advanced the offline cache to `jumpventure-v16`.
