@@ -1,26 +1,42 @@
-/* Jumpventure Level Library
-   Add levels here. Each level is data-only; the engine handles physics, rendering and saves.
+/* Jumpventure Level Library · Release 2.2.1
+   Six worlds with five distinct, progressively harder platform layouts each.
    Coordinates use a 480 × 270 virtual canvas. Platforms: [x,y,width,height].
 */
-window.JUMPVENTURE_LEVELS = [
- {id:"forest-01",world:0,title:"DER ERSTE SCHRITT",subtitle:"Ein neuer Morgen im alten Wald",length:1900,start:{x:28,y:180},goal:{x:1830,y:190},platforms:[[0,225,230,45],[270,205,130,18],[438,184,120,18],[600,215,170,18],[815,185,120,18],[970,210,160,18],[1175,180,140,18],[1360,210,150,18],[1555,185,140,18],[1735,220,165,50]],crystals:[[120,188],[320,170],[485,148],[705,178],[865,149],[1090,173],[1425,174],[1785,184]],enemies:[[500,164,465,545],[1040,190,985,1110],[1600,165,1570,1670]],hazards:[[690,208,26,10],[1440,203,24,10]],decor:"forest",music:"forest",springs:[[340,205,28]]},
- {id:"desert-01",world:1,title:"DIE FLÜSTERNDEN DÜNEN",subtitle:"Die Sonne kennt jeden Schritt",length:1940,start:{x:28,y:180},goal:{x:1870,y:190},platforms:[[0,225,190,45],[235,204,120,18],[405,180,115,18],[565,210,150,18],[760,185,120,18],[925,210,130,18],[1100,185,150,18],[1295,210,130,18],[1470,180,140,18],[1650,215,290,55]],crystals:[[100,188],[285,169],[450,144],[675,176],[815,151],[1150,150],[1345,174],[1740,179]],enemies:[[460,160,430,490],[990,190,950,1030],[1530,160,1500,1580]],hazards:[[620,203,30,10],[1335,203,25,10]],decor:"desert",music:"desert",wind:true},
- {id:"ice-01",world:2,title:"ÜBER DEM EWIGEN EIS",subtitle:"Wo jeder Atemzug zu Sternen wird",length:1980,start:{x:28,y:180},goal:{x:1910,y:190},platforms:[[0,225,205,45],[250,195,115,18],[410,170,115,18],[570,205,135,18],[750,175,120,18],[920,205,120,18],[1085,175,145,18],[1280,205,125,18],[1450,175,140,18],[1635,210,345,60]],crystals:[[115,188],[300,159],[455,134],[675,171],[800,141],[1130,141],[1330,171],[1710,174]],enemies:[[460,150,430,495],[970,180,940,1020],[1510,150,1480,1560]],hazards:[[620,198,26,10],[1330,198,26,10]],decor:"ice",music:"ice",slippery:true},
- {id:"lava-01",world:3,title:"DER WEG INS GLUTMEER",subtitle:"Mut ist heißer als jedes Feuer",length:2020,start:{x:28,y:180},goal:{x:1950,y:190},platforms:[[0,225,190,45],[235,200,105,18],[390,175,110,18],[545,210,125,18],[715,180,110,18],[870,210,115,18],[1030,180,130,18],[1205,210,115,18],[1365,175,120,18],[1530,205,120,18],[1695,220,325,50]],crystals:[[100,188],[275,164],[435,139],[640,176],[760,149],[1080,149],[1415,144],[1755,188]],enemies:[[435,155,410,470],[920,190,890,970],[1415,155,1380,1470]],hazards:[[595,203,28,10],[1250,203,28,10],[1580,198,28,10]],decor:"lava",music:"lava",vents:[[610,210,28,22,0],[1300,210,28,22,1.2]]}
-];
 (() => {
- const base=window.JUMPVENTURE_LEVELS.slice();
- const names=[
- ["DER ERSTE SCHRITT","DIE ALTEN BAUMKRONEN","ÜBER DEM MOOSPFAD","DAS VERBORGENE TAL","DIE WALDLICHTUNG"],
- ["DIE FLÜSTERNDEN DÜNEN","DURCH DEN SANDSTURM","DIE VERLORENE OASE","ÜBER DIE ROTEN KLIPPEN","DAS HERZ DER WÜSTE"],
- ["ÜBER DEM EWIGEN EIS","DIE FROSTBRÜCKE","DURCH DEN SCHNEEFALL","DIE BLAUE SCHLUCHT","DER GIPFELWIND"],
- ["DER WEG INS GLUTMEER","DIE SCHWARZEN FELSEN","ÜBER DEM LAVASTROM","DIE GLUTKAMMER","DAS FEUERHERZ"]];
- const subtitles=[
- ["Ein neuer Morgen im alten Wald","Zwischen den hohen Wipfeln","Ein stiller Pfad voller Geheimnisse","Tief im grünen Tal","Das Licht weist dir den Weg"],
- ["Die Sonne kennt jeden Schritt","Der Wind wird stärker","Ein grüner Fleck im Sand","Vorsicht an den Klippen","Die letzte Prüfung wartet"],
- ["Wo jeder Atemzug zu Sternen wird","Der Boden ist spiegelglatt","Der Winter zeigt seine Kraft","Ein tiefer Abgrund","Nur Mut bringt dich hinauf"],
- ["Mut ist heißer als jedes Feuer","Die Felsen sind scharfkantig","Der Strom versperrt den Weg","Hitze und Timing entscheiden","Stelle dich dem Feuerherz"]];
- const expanded=[];
- base.forEach((source,world)=>{for(let n=0;n<5;n++){const level=JSON.parse(JSON.stringify(source));level.id=source.id.replace("-01","-"+String(n+1).padStart(2,"0"));level.title=names[world][n];level.subtitle=subtitles[world][n];level.section=n+1;if(n>0){level.platforms=level.platforms.map((p,i)=>[p[0],Math.max(145,Math.min(225,p[1]+(((i+n)%3)-1)*((n%2)?8:5))),p[2],p[3]]);level.crystals=level.crystals.map((c,i)=>[c[0]+((i+n)%2?8:-5),Math.max(132,Math.min(194,c[1]+((i+n)%3-1)*5))]);level.enemies=level.enemies.map((e,i)=>[e[0]+((n%2)?12:-8),e[1],e[2]+((n%2)?8:-6),e[3]+((n%2)?16:8)]);if(n===1)level.platforms.push([205,210,48,12],[740,180,48,12],[1135,175,48,12]);if(n===2)level.platforms.push([190,196,45,12],[520,190,50,12],[900,188,48,12],[1320,185,48,12]);if(n===3)level.platforms.push([205,185,60,12],[730,205,55,12],[1125,170,60,12],[1510,190,55,12]);if(n===4)level.platforms.push([195,198,48,12],[380,190,55,12],[705,175,50,12],[1060,195,55,12],[1430,165,55,12]);if(n>=2)level.hazards.push([760+n*17,205,20+(n%2)*8,10]);if(n>=3)level.enemies.push([1180+n*12,155,1160+n*12,1240+n*12]);if(n===4)level.hazards.push([1510,200,30,10]);if(world===3&&n===4){level.boss={x:1780,y:181,min:1715,max:1870,hp:3,maxHp:3,speed:34};level.goal.x=1995;}if(world===0&&n===3)level.springs.push([1030,205,28]);if(world===3&&n>=2)level.vents.push([900+n*22,210,28,22,n*.45]);}level.world=world;expanded.push(level);}});
- window.JUMPVENTURE_LEVELS=expanded;
+ const worlds=[
+  {id:"forest",kind:"forest",decor:"forest",music:"forest",names:["DER ERSTE SCHRITT","DIE ALTEN BAUMKRONEN","ÜBER DEM MOOSPFAD","DAS VERBORGENE TAL","DIE WALDLICHTUNG"],sub:"Zwischen Wurzeln, Lichtungen und alten Baumriesen",heights:[[210,188,202,176,198,184,207,177,194,210],[198,174,205,183,164,192,171,202,180,210],[205,181,160,190,170,202,177,155,190,210],[190,165,198,172,153,184,160,195,170,210],[184,158,190,164,148,177,153,185,158,210]],gaps:[42,44,46,48,50],widths:[122,116,110,104,98],mechanic:"springs"},
+  {id:"desert",kind:"desert",decor:"desert",music:"desert",wind:true,names:["DIE FLÜSTERNDEN DÜNEN","DURCH DEN SANDSTURM","DIE VERLORENE OASE","ÜBER DIE ROTEN KLIPPEN","DAS HERZ DER WÜSTE"],sub:"Die Dünen wandern und der Wind wird stärker",heights:[[205,185,205,175,198,180,205,170,195,210],[195,172,195,164,188,168,198,158,184,210],[210,180,160,190,165,198,174,154,185,210],[190,162,185,155,180,150,190,160,180,210],[185,155,180,150,172,145,185,152,174,210]],gaps:[44,48,50,53,56],widths:[116,110,104,98,92],mechanic:"wind"},
+  {id:"ice",kind:"ice",decor:"ice",music:"ice",slippery:true,names:["ÜBER DEM EWIGEN EIS","DIE FROSTBRÜCKE","DURCH DEN SCHNEEFALL","DIE BLAUE SCHLUCHT","DER GIPFELWIND"],sub:"Spiegelglatte Wege und schmale Eisbrücken",heights:[[195,174,195,165,188,160,190,155,182,210],[188,160,182,150,176,148,185,153,178,210],[180,153,175,145,168,140,180,148,170,210],[175,148,168,138,160,135,174,142,165,210],[168,142,160,132,155,130,168,138,158,210]],gaps:[45,48,51,54,58],widths:[112,106,100,94,88],mechanic:"ice"},
+  {id:"lava",kind:"lava",decor:"lava",music:"lava",names:["DER WEG INS GLUTMEER","DIE SCHWARZEN FELSEN","ÜBER DEM LAVASTROM","DIE GLUTKAMMER","DAS FEUERHERZ"],sub:"Aktive Feueröffnungen und schmale sichere Inseln",heights:[[200,178,198,168,190,162,194,165,188,210],[190,168,188,158,182,153,186,158,180,210],[185,160,180,150,174,145,180,150,174,210],[178,153,174,145,168,138,174,145,168,210],[170,145,165,135,160,130,168,138,160,210]],gaps:[46,50,53,57,60],widths:[110,104,98,92,86],mechanic:"vents"},
+  {id:"storm",kind:"storm",decor:"storm",music:"storm",wind:true,names:["DIE ERSTEN HIMMELSINSELN","ÜBER DEN WOLKEN","DER STURMKAMM","DIE ZERBROCHENE BRÜCKE","AUGE DES ORKANS"],sub:"Schwebende Inseln, Böen und weite Sprünge",heights:[[195,170,190,160,184,155,180,150,178,210],[188,160,180,150,174,145,178,148,170,210],[180,152,174,142,168,138,172,140,165,210],[172,145,165,135,160,130,166,135,158,210],[165,138,158,128,154,125,160,130,152,210]],gaps:[48,52,56,60,64],widths:[108,102,96,90,84],mechanic:"storm"},
+  {id:"crystal",kind:"crystal",decor:"crystal",music:"crystal",slippery:true,names:["DAS LEUCHTENDE TOR","DIE HALLEN DER ECHOS","KRISTALLGARTEN","DIE VERSUNKENE KAMMER","HERZ DER KATAKOMBEN"],sub:"Kristallplattformen, tiefe Schächte und uralte Wächter",heights:[[198,176,195,165,188,160,190,158,182,210],[190,165,185,155,178,148,184,150,176,210],[182,155,176,145,170,138,178,142,168,210],[174,148,168,138,162,132,172,136,162,210],[166,140,160,130,155,125,165,130,155,210]],gaps:[46,50,54,58,62],widths:[108,100,94,88,82],mechanic:"crystal"}
+ ];
+ const levels=[];
+ worlds.forEach((world,w)=>{
+  for(let n=0;n<5;n++){
+   const heights=world.heights[n],platforms=[[0,225,230,45]],crystals=[[105,187]],enemies=[],hazards=[],vents=[],springs=[];
+   let x=230;
+   for(let i=0;i<10;i++){
+    const gap=world.gaps[n]+((i*7+w*3+n)%3)*4,width=world.widths[n]+((i+w)%2)*8;
+    x+=gap;const y=heights[i];platforms.push([x,y,width,14]);
+    if(i%2===0||n>1)crystals.push([x+Math.round(width*.48),y-27-((i+w)%2)*5]);
+    if(i>=1&&i%(n>=3?2:3)===0)enemies.push([x+Math.round(width*.48),y-16,x+8,x+width-24]);
+    if(i>=2&&((i+w+n)%Math.max(2,5-n))===0)hazards.push([x+Math.round(width*.62),y-9,18+(n>2?5:0),9]);
+    if(world.mechanic==="springs"&&i===2+n%2)springs.push([x+width/2-14,y,28]);
+    if(world.mechanic==="vents"&&i>=2&&i%3===1)vents.push([x+width/2-13,y,26,22,(i+w+n)*.37]);
+    if(world.mechanic==="crystal"&&i>=3&&i%3===0)vents.push([x+width/2-12,y,24,18,(i+w+n)*.51]);
+    x+=width;
+   }
+   const endX=x+world.gaps[n];platforms.push([endX,220,300,50]);crystals.push([endX+135,184],[endX+225,184]);
+   const goalX=endX+245;
+   const level={id:world.id+"-"+String(n+1).padStart(2,"0"),world:w,title:world.names[n],subtitle:world.sub+" · Abschnitt "+(n+1),section:n+1,length:goalX+100,start:{x:28,y:180},goal:{x:goalX,y:190},platforms,crystals,enemies,hazards,vents,springs,decor:world.decor,music:world.music};
+   if(world.wind)level.wind=true;if(world.slippery)level.slippery=true;if(w===5)level.gravityScale=.9;
+   if(n>=2)level.hazards.push([platforms[5][0]+24,platforms[5][1]-9,20,9]);
+   if(n>=3){const p=platforms[8];level.hazards.push([p[0]+p[2]/2,p[1]-9,22,9]);}
+   if(n===4&&w===3){platforms.push([endX-180,220,480,50]);level.boss={name:"WÄCHTER DES GLUTKERNS",x:endX-105,y:181,min:endX-175,max:endX-55,hp:3,maxHp:3,speed:38};}
+   if(n===4&&w===5){platforms.push([endX-190,220,500,50]);level.boss={name:"KRISTALLWÄCHTER",x:endX-110,y:181,min:endX-185,max:endX-45,hp:5,maxHp:5,speed:48};}
+   levels.push(level);
+  }
+ });
+ window.JUMPVENTURE_LEVELS=levels;
 })();
