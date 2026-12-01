@@ -1,6 +1,6 @@
 {
   "name": "jumpventure",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "private": true,
   "description": "Jumpventure — Casual Games Studio",
   "main": "electron/main.cjs",
@@ -48,7 +48,7 @@
         }
       ],
       "icon": "icon.ico",
-      "artifactName": "Jumpventure-5.0.0-Windows-Portable.exe"
+      "artifactName": "Jumpventure-5.0.1-Windows-Portable.exe"
     },
     "portable": {
       "requestExecutionLevel": "user"

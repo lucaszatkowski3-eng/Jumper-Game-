@@ -49,7 +49,7 @@ Coordinates use a virtual **480 × 270** canvas. To add a normal level, duplicat
 
 ## Version information
 
-- Current game version: **5.0.0**
+- Current game version: **5.0.1**
 - Build date: **2026-12-01**
 - Distribution: GitHub Pages web game / installable PWA + portable Windows x64 desktop app + Android APK
 - Save data: up to eight separate local player profiles in browser storage; not synchronized between devices.
@@ -85,12 +85,17 @@ The web game and the Windows desktop package should be tested on real target dev
 - Rebuilt layered sound effects and added an animated, visual-only “Hallo, [Name]!” greeting when a profile name changes (no speech output).
 - Falling into the void now immediately consumes all three lives and triggers Game Over.
 - Added moving platforms across all nine biomes, with stronger movement patterns in storm, ocean and cosmic routes.
-- Advanced the offline cache to jumpventure-v17.
+- Advanced the offline cache to `jumpventure-v18`.
+
+## Release 5.0.1
+- Fixed inconsistent ice-world movement by increasing directional traction, applying stronger counter-steering when reversing and reducing excessive residual sliding.
+- Hardened touch input with pointer tracking, multi-pointer-safe release handling and cleanup on pointer cancellation, lost capture, window blur and tab visibility changes.
+- Updated the offline cache and all release metadata to version 5.0.1.
 
 ## Android app build
 
 - The Android app uses Capacitor and packages the same game files as the website and Windows app; it does not create a separate game version.
-- GitHub Actions builds an installable Android APK named `Jumpventure-5.0.0-Android.apk` on pushes to `main` that change game or Android-build files.
+- GitHub Actions builds an installable Android APK named `Jumpventure-5.0.1-Android.apk` on pushes to `main` that change game or Android-build files.
 - The APK is debug-signed for direct installation on Android devices. It is suitable for testing and sideloading; a Play Store release needs a separately managed private release-signing key.
 - Android app data is stored locally on the device and is separate from browser and Windows saves.
 - Android support follows Capacitor 8 requirements (Android 7 / API 24 or later).
@@ -98,8 +103,8 @@ The web game and the Windows desktop package should be tested on real target dev
 ## Windows desktop build
 
 - The Windows version wraps the same `index.html`, `styles.css`, `game.js` and `levels.js` files in Electron; gameplay and levels are not forked.
-- GitHub Actions builds a portable x64 executable named `Jumpventure-5.0.0-Windows-Portable.exe` on pushes to `main` that change game or desktop-build files.
-- The workflow publishes the executable to the GitHub Release `v5.0.0`; it can also be started manually from the Actions tab.
+- GitHub Actions builds a portable x64 executable named `Jumpventure-5.0.1-Windows-Portable.exe` on pushes to `main` that change game or desktop-build files.
+- The workflow publishes the executable to the GitHub Release `v5.0.1`; it can also be started manually from the Actions tab.
 - No installer or administrator permission is required. Windows SmartScreen may still show an unknown-publisher warning because the executable is not code-signed.
 - Desktop and browser saves are stored separately on the device. The GitHub Pages version remains available as an independent backup.
 
