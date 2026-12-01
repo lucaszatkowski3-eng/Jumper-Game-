@@ -62,7 +62,7 @@ for(const e of level.enemies){if(!e.alive)continue;e.x+=e.v*dt;if(e.x<e.min||e.x
 for(const h of level.hazards){if(overlaps(p,h)&&p.invuln<=0){p.invuln=.9;p.vy=-220;p.vx=-p.face*140;shake=5;sound(100,.1,"sawtooth",.02);burst(p.x+6,p.y+12,BIOMES[worldIndex].hazard,7)}}
 for(const v of (level.vents||[])){v.phase=(elapsed+v.offset)%2.7;v.active=v.phase<.95;if(v.active&&overlaps(p,{x:v.x,y:v.y-v.h,w:v.w,h:v.h})&&p.invuln<=0){p.invuln=1;p.vy=-240;p.vx=-p.face*150;shake=5;burst(p.x+6,p.y+10,"#ff9b4d",10)}}
 if(p.invuln>0)p.invuln-=dt;p.anim+=dt*Math.abs(p.vx);p.poseTime+=dt;if(p.land>0)p.land-=dt;
-if(!p.ground)p.pose=p.vy<0?"jump":"fall";else if(p.land>0)p.pose="land";else if(Math.abs(p.vx)>14)p.pose="run";else p.pose="idle";
+if(!p.ground)p.pose=p.vy<0?"jump":"fall";else if(p.land>0)p.pose="land";else if(Math.abs(p.vx)>22)p.pose="run";else p.pose="idle";
 camera=Math.max(0,Math.min(level.length-W,p.x-W*.36));const percent=Math.min(100,Math.floor(p.x/(level.length-50)*100));$("levelProgress").style.width=percent+"%";$("progressPercent").textContent=percent+"%";
 for(const q of particles){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=230*dt;q.life-=dt}particles=particles.filter(q=>q.life>0);
 if(p.x+p.w>level.goal.x)complete()}
