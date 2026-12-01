@@ -51,7 +51,7 @@ Coordinates use a virtual **480 × 270** canvas. To add a normal level, duplicat
 
 - Current game version: **5.0.0**
 - Build date: **2026-12-01**
-- Distribution: static web game / installable PWA
+- Distribution: GitHub Pages web game / installable PWA + portable Windows x64 desktop app
 - Save data: up to eight separate local player profiles in browser storage; not synchronized between devices.
 - Offline mode: available after the first successful load and service-worker installation.
 
@@ -76,10 +76,10 @@ No external images, fonts, libraries or backend services are required.
 
 The project contains 45 level entries across nine worlds. The first level of a world is available when that world is unlocked; each following level opens after completing the previous one. Finish all five levels to unlock the next world. Progress is stored locally in the browser.
 
-The current project is prepared for a web release, but final real-device/browser QA and a public launch announcement should be completed by the publisher before calling it fully tested.
+The web game and the Windows desktop package should be tested on real target devices before being described as fully QA-certified.
 
 
-## Release 5.0.0\n- Reworked the complete interface with a consistent readable type system, responsive spacing and custom vector UI symbols instead of emoji glyphs.\n- Added nine original procedural world music themes generated locally with Web Audio; music and sound effects have separate controls.\n- Rebuilt layered sound effects and added a spoken, animated “Hallo, [Name]!” greeting when a profile name changes (browser speech support required).\n- Falling into the void now immediately consumes all three lives and triggers Game Over.\n- Added moving platforms across all nine biomes, with stronger movement patterns in storm, ocean and cosmic routes.\n- Advanced the offline cache to jumpventure-v17.\n\n## Release history
+## Release 5.0.0\n- Reworked the complete interface with a consistent readable type system, responsive spacing and custom vector UI symbols instead of emoji glyphs.\n- Added nine original procedural world music themes generated locally with Web Audio; music and sound effects have separate controls.\n- Rebuilt layered sound effects and added an animated, visual-only “Hallo, [Name]!” greeting when a profile name changes (no speech output).\n- Falling into the void now immediately consumes all three lives and triggers Game Over.\n- Added moving platforms across all nine biomes, with stronger movement patterns in storm, ocean and cosmic routes.\n- Advanced the offline cache to jumpventure-v17.\n\n## Windows desktop build\n\n- The Windows version wraps the same `index.html`, `styles.css`, `game.js` and `levels.js` files in Electron; gameplay and levels are not forked.\n- GitHub Actions builds a portable x64 executable named `Jumpventure-5.0.0-Windows-Portable.exe` on pushes to `main` that change game or desktop-build files.\n- The workflow publishes the executable to the GitHub Release `v5.0.0`; it can also be started manually from the Actions tab.\n- No installer or administrator permission is required. Windows SmartScreen may still show an unknown-publisher warning because the executable is not code-signed.\n- Desktop and browser saves are stored separately on the device. The GitHub Pages version remains available as an independent backup.\n\n## Release history
 
 ### 2.2.1
 - Expanded the game to six worlds and 30 distinct level layouts.
