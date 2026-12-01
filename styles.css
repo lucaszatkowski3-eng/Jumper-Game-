@@ -503,3 +503,5 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .legend-lock:before{content:"";position:absolute;width:5px;height:5px;border:1px solid #9aabc1;border-bottom:0;border-radius:5px 5px 0 0;left:0;top:-5px}
 .legend-castle{border:1.5px solid #f4c86c;border-bottom:0;clip-path:polygon(0 100%,0 35%,22% 35%,22% 0,40% 0,40% 35%,60% 35%,60% 0,78% 0,78% 35%,100% 35%,100% 100%)}
 .btn-icon,.touch-controls button{display:inline-grid;place-items:center}
+
+.node-check{width:18px;height:18px;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
