@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07131f">
+  <meta name="description" content="Jumpventure – ein Platformer-Abenteuer von Casual Games Studio.">
+  <title>Jumpventure — Casual Games Studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2307131f'/%3E%3Cpath d='M18 65 42 20l18 30 12-18 15 33H18Z' fill='%2379f2c0'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main id="app">
+    <section id="intro" class="screen intro-screen" aria-label="Studio-Intro">
+      <div class="intro-stars" id="introStars"></div>
+      <div class="studio-mark"><span class="mark-symbol"><i></i><i></i><i></i></span><span class="studio-small">A GAME BY</span><strong>CASUAL GAMES<br>STUDIO</strong></div>
+      <div class="intro-line"><span></span></div>
+      <p class="intro-caption">CREATIVITY IN MOTION</p>
+      <button id="skipIntro" class="skip-button">Überspringen <span>↗</span></button>
+    </section>
+
+    <section id="menu" class="screen menu-screen hidden">
+      <header class="topbar"><div class="mini-brand"><span class="mini-mark">C</span> CASUAL GAMES STUDIO</div><button id="settingsOpen" class="icon-button" aria-label="Einstellungen">⚙</button></header>
+      <div class="menu-content">
+        <div class="eyebrow"><span class="live-dot"></span> DEIN NÄCHSTES ABENTEUER BEGINNT</div>
+        <div class="game-logo"><span class="logo-overline">THE GREAT LITTLE</span><h1>JUMP<span>VENTURE</span><b>®</b></h1><div class="logo-underline"></div></div>
+        <p class="menu-subtitle">Spring höher. Entdecke mehr. Finde deinen Weg.</p>
+        <div class="menu-actions"><button id="playButton" class="primary-button">ABENTEUER STARTEN <span>→</span></button><button id="continueButton" class="secondary-button">WEITERSPIELEN</button></div>
+        <div class="menu-stats"><div><strong id="menuCoins">000</strong><span>GESAMMELTE KRISTALLE</span></div><div><strong id="menuBest">01</strong><span>BESTER ABSCHNITT</span></div><div><strong>01</strong><span>WELT ENTDECKT</span></div></div>
+      </div>
+      <div class="menu-landscape"><div class="sun"></div><div class="mountain mountain-back"></div><div class="mountain mountain-front"></div><div class="menu-ground"></div><div class="menu-platform p-one"></div><div class="menu-platform p-two"></div></div>
+      <footer class="menu-footer"><span>© 2026 CASUAL GAMES STUDIO</span><span>BUILD 0.1.0 · BROWSER EDITION</span></footer>
+    </section>
+
+    <section id="game" class="screen game-screen hidden">
+      <header class="hud"><button id="pauseButton" class="hud-button" aria-label="Pause">Ⅱ</button><div class="world-label"><span>WELT 01</span><strong>GRÜNE HÖHEN</strong></div><div class="hud-collect"><span class="crystal-icon">◆</span><strong id="coinCount">000</strong></div><div class="progress-wrap"><div class="progress-track"><span id="levelProgress"></span></div><small>ABSCHNITT <b id="sectionNumber">01</b></small></div></header>
+      <div class="game-stage"><canvas id="gameCanvas" aria-label="Jumpventure Spielfeld"></canvas><div id="levelToast" class="level-toast">GRÜNE HÖHEN <span>01 — DER ANFANG</span></div>
+        <div id="pauseOverlay" class="overlay hidden"><div class="overlay-panel"><span class="eyebrow">KURZE PAUSE</span><h2>Durchatmen.</h2><p>Dein Abenteuer wartet auf dich.</p><button id="resumeButton" class="primary-button">WEITER SPIELEN →</button><button id="restartButton" class="secondary-button">ABSCHNITT NEU STARTEN</button><button id="exitButton" class="text-button">ZUM HAUPTMENÜ</button></div></div>
+        <div id="gameOverOverlay" class="overlay hidden"><div class="overlay-panel"><span class="eyebrow">JEDER SPRUNG ZÄHLT</span><h2>Noch ein Versuch?</h2><p>Du bist gefallen, aber dein Abenteuer ist nicht vorbei.</p><button id="retryButton" class="primary-button">NOCHMAL VERSUCHEN →</button><button id="gameOverMenu" class="text-button">ZUM HAUPTMENÜ</button></div></div>
+        <div id="completeOverlay" class="overlay hidden"><div class="overlay-panel"><span class="eyebrow">ABSCHNITT GESCHAFFT</span><h2>Stark gesprungen!</h2><p id="completeText">Du hast den ersten Abschnitt gemeistert.</p><button id="nextButton" class="primary-button">WEITER →</button><button id="completeMenu" class="text-button">ZUM HAUPTMENÜ</button></div></div>
+      </div>
+      <div class="touch-controls" id="touchControls"><div class="move-controls"><button data-control="left" aria-label="Links">←</button><button data-control="right" aria-label="Rechts">→</button></div><button data-control="jump" class="jump-control" aria-label="Springen">↑</button></div>
+    </section>
+
+    <section id="settings" class="screen settings-screen hidden">
+      <div class="settings-card"><button id="settingsClose" class="close-button">×</button><span class="eyebrow">DEIN SPIEL, DEINE REGELN</span><h2>Einstellungen</h2>
+        <label class="setting-row"><span><strong>Soundeffekte</strong><small>Musik und Spielsounds</small></span><input id="soundSetting" type="checkbox" checked></label>
+        <label class="setting-row"><span><strong>Bildschirm-Effekte</strong><small>Partikel und Bewegungen</small></span><input id="effectsSetting" type="checkbox" checked></label>
+        <label class="setting-row"><span><strong>Touch-Steuerung</strong><small>Virtuelle Buttons auf Mobilgeräten</small></span><input id="touchSetting" type="checkbox" checked></label>
+        <div class="setting-row"><span><strong>Steuerung</strong><small>PC: A/D oder ←/→ · Springen: Leertaste</small></span><span class="key-hint">WASD</span></div>
+        <button id="resetSave" class="danger-button">SPIELSTAND ZURÜCKSETZEN</button>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
