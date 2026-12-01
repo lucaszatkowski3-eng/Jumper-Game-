@@ -2,8 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111a2b"><meta name="description" content="Jumpventure – ein Pixel-Abenteuer von Casual Games Studio.">
-<title>Jumpventure — Casual Games Studio</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<meta name="theme-color" content="#111a2b"><meta name="color-scheme" content="dark"><meta property="og:type" content="website"><meta property="og:title" content="Jumpventure — Casual Games Studio"><meta property="og:description" content="Ein Sprung. Ein Geheimnis. Eine ganze Welt. Spiele Jumpventure direkt im Browser."><meta property="og:image" content="icon.svg"><meta name="twitter:card" content="summary"><meta name="description" content="Jumpventure – ein Pixel-Abenteuer von Casual Games Studio.">
+<title>Jumpventure — Casual Games Studio</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div class="grain"></div><main id="app">
@@ -23,5 +23,25 @@
 <section id="game" class="screen game hidden"><header class="game-hud"><button id="pauseButton" class="pause-btn" aria-label="Pause">Ⅱ</button><div class="hud-world"><small id="hudWorldNo">WELT 01</small><b id="hudWorldName">GRÜNE HÖHEN</b></div><div class="hud-right"><div class="hud-crystals"><span>◆</span><b id="coinCount">000</b></div><div class="hud-progress"><div class="progress-track"><i id="levelProgress"></i></div><small>FORTSCHRITT <b id="progressPercent">0%</b></small></div></div></header>
 <div class="stage"><canvas id="gameCanvas" aria-label="Jumpventure Spielfeld"></canvas><div class="level-banner" id="levelToast"><small>WELT 01 · ABSCHNITT 01</small><b>DER ERSTE SCHRITT</b></div><div id="pauseOverlay" class="overlay hidden"><div class="dialog"><span class="dialog-kicker">KURZE PAUSE</span><h2>Durchatmen.</h2><p>Die Welt läuft nicht weg. Dein Abenteuer wartet.</p><button id="resumeButton" class="btn btn-primary full">WEITER SPIELEN <b>→</b></button><button id="restartButton" class="btn btn-ghost full">ABSCHNITT NEU STARTEN</button><button id="exitButton" class="plain-btn">ZURÜCK ZUM HAUPTMENÜ</button></div></div><div id="gameOverOverlay" class="overlay hidden"><div class="dialog"><span class="dialog-kicker">DAS WAR KNAPP</span><h2>Noch ein Versuch?</h2><p>Jeder gute Abenteurer fällt mal hin.</p><button id="retryButton" class="btn btn-primary full">NOCHMAL VERSUCHEN <b>↗</b></button><button id="gameOverMenu" class="plain-btn">ZUM HAUPTMENÜ</button></div></div><div id="completeOverlay" class="overlay hidden"><div class="dialog"><span class="dialog-kicker">ABSCHNITT GESCHAFFT</span><h2>Stark gemacht!</h2><p id="completeText">Du hast das Ziel erreicht.</p><div class="result-stats"><span>KRISTALLE<b id="resultCoins">0</b></span><span>ZEIT<b id="resultTime">00:00</b></span></div><button id="nextButton" class="btn btn-primary full">WEITER <b>→</b></button><button id="completeMenu" class="plain-btn">ZUM HAUPTMENÜ</button></div></div></div>
 <div class="touch-controls" id="touchControls"><div class="touch-left"><button data-control="left" aria-label="Links">◀</button><button data-control="right" aria-label="Rechts">▶</button></div><button data-control="jump" class="jump-btn" aria-label="Springen">▲</button></div></section>
-<section id="settings" class="screen settings hidden"><div class="settings-panel"><button id="settingsClose" class="close-btn" aria-label="Schließen">×</button><span class="dialog-kicker">SPIELOPTIONEN</span><h2>Einstellungen</h2><label class="setting-row"><span><b>Soundeffekte</b><small>Spielgeräusche und Rückmeldungen</small></span><input id="soundSetting" type="checkbox" checked></label><label class="setting-row"><span><b>Partikel & Effekte</b><small>Visuelle Effekte im Spiel</small></span><input id="effectsSetting" type="checkbox" checked></label><label class="setting-row"><span><b>Touch-Steuerung</b><small>Virtuelle Buttons auf Touchgeräten</small></span><input id="touchSetting" type="checkbox" checked></label><div class="setting-row"><span><b>Tastatur</b><small>Bewegen: A/D oder Pfeile · Springen: Leertaste</small></span><kbd>WASD</kbd></div><button id="resetSave" class="reset-btn">SPIELSTAND ZURÜCKSETZEN</button></div></section>
+<section id="settings" class="screen settings hidden">
+<div class="settings-panel">
+<button id="settingsClose" class="close-btn" aria-label="Einstellungen schließen">×</button>
+<span class="dialog-kicker">CASUAL GAMES STUDIO · OPTIONEN</span>
+<h2>Spiel-Einstellungen</h2>
+<div class="settings-group"><h3>STEUERUNG</h3>
+<label class="setting-row"><span><b>Steuerungsmodus</b><small>Automatisch erkennen oder selbst festlegen</small></span><select id="controlModeSetting" class="setting-select"><option value="auto">Automatisch</option><option value="keyboard">Tastatur / PC</option><option value="touch">Touch / Mobil</option></select></label>
+<p id="controlModeHelp" class="setting-help">Das Spiel wählt die passende Steuerung für dein Gerät.</p>
+<div class="keybind-list"><div class="keybind-head"><b>TASTENBELEGUNG</b><small>Zum Ändern Taste anklicken</small></div>
+<div class="keybind-row"><span>Nach links</span><button class="keybind-btn" data-bind="left">A</button></div>
+<div class="keybind-row"><span>Nach rechts</span><button class="keybind-btn" data-bind="right">D</button></div>
+<div class="keybind-row"><span>Springen</span><button class="keybind-btn" data-bind="jump">LEERTASTE</button></div>
+<div class="keybind-row"><span>Pause</span><button class="keybind-btn" data-bind="pause">ESC</button></div>
+</div><button id="resetKeys" class="secondary-btn">STANDARDTASTEN WIEDERHERSTELLEN</button>
+</div>
+<div class="settings-group"><h3>SPIEL & AUDIO</h3>
+<label class="setting-row"><span><b>Soundeffekte</b><small>Spielgeräusche und Rückmeldungen</small></span><input id="soundSetting" type="checkbox" checked></label>
+<label class="setting-row"><span><b>Partikel & Effekte</b><small>Visuelle Effekte im Spiel</small></span><input id="effectsSetting" type="checkbox" checked></label>
+</div>
+<div class="settings-footer"><button id="resetSave" class="reset-btn">SPIELSTAND ZURÜCKSETZEN</button><small>Änderungen werden automatisch gespeichert.</small></div>
+</div></section>
 </main><script src="levels.js"></script><script src="game.js"></script></body></html>
