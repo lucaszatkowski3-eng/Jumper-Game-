@@ -23,13 +23,14 @@
    let x=230,lastY=225;
    for(let i=0;i<10;i++){
     const variation=((i*7+w*3+n*5)%5)-2;
-    const gap=world.gaps[n]+difficulty*.46+variation*.9;
-    const width=Math.max(82,world.widths[n]+((i+w+n)%3-1)*4-difficulty*.16);
+    const gap=40+difficulty*.78+variation*.65;
+    const width=Math.max(84,126-difficulty*.72+((i+w+n)%3-1)*3);
     x+=gap;
     const y=clamp(heights[i],lastY-22,lastY+20);
     platforms.push([Math.round(x),y,Math.round(width),14]);
     if(i%2===0||n>1)crystals.push([Math.round(x+width*.48),y-27-((i+w)%2)*5]);
-    if(i>=2&&i<9&&i%(n>=3?2:3)===0)enemies.push([Math.round(x+width*.48),y-16,x+8,x+width-24]);
+    if(i>=2&&i<9&&i%(difficulty>=15?2:3)===0)enemies.push([Math.round(x+width*.48),y-16,x+8,x+width-24]);
+    if(difficulty>=30&&i===5)enemies.push([Math.round(x+width*.68),y-16,x+8,x+width-24]);
     const hazardCadence=Math.max(2,5-Math.floor(difficulty/10));
     if(i>=2&&i<9&&(i+w+n)%hazardCadence===0)hazards.push([Math.round(x+width*.62),y-9,18+(n>2?4:0),9]);
     if(w>=2&&i===7)hazards.push([Math.round(x+width*.2),y-9,18,9]);
