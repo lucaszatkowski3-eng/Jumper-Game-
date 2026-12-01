@@ -175,3 +175,25 @@ button *,.btn *,.world-card *,.level-node *{-webkit-user-select:none;user-select
 .touch-controls .jump-btn:active{background:#ffcf65;box-shadow:0 2px 0 #9c7130}
 @media(max-width:680px){.top-actions{gap:7px}.profile-tools{gap:4px;padding:4px}.profile-tools>span{display:none}.profile-tools select{max-width:92px;min-width:68px;font-size:8px}.profile-tools button{width:26px;height:26px}.touch-controls{padding:0 17px;bottom:max(24px,env(safe-area-inset-bottom))}.touch-left{gap:12px}.touch-controls button{width:clamp(68px,18vw,82px);height:clamp(68px,18vw,82px);font-size:23px}.touch-controls .jump-btn{width:clamp(82px,21vw,96px);height:clamp(82px,21vw,96px);font-size:29px}}
 @media(max-height:430px) and (orientation:landscape){.touch-controls{bottom:max(9px,env(safe-area-inset-bottom));padding:0 20px}.touch-left{gap:10px}.touch-controls button{width:64px;height:64px}.touch-controls .jump-btn{width:74px;height:74px}}
+
+/* Result screens: dramatic but readable feedback */
+.hud-lives{display:flex;flex-direction:column;gap:3px;min-width:55px}
+.hud-lives span{font-size:6px;letter-spacing:1px;color:#9eb0c7}
+.hud-lives b{font-size:11px;letter-spacing:2px;color:#ff8c91;text-shadow:1px 2px #542f4c;white-space:nowrap}
+.overlay{backdrop-filter:blur(5px);background:radial-gradient(ellipse at 50% 42%,#233b5bc9,#081323ed);transition:background .25s}
+.overlay:not(.hidden) .dialog{animation:result-card-in .48s cubic-bezier(.16,1.25,.35,1) both}
+.dialog{overflow:visible}
+#gameOverOverlay .dialog{border-color:#a75c65;box-shadow:8px 8px #11192a,0 0 0 3px #d17a78,0 0 36px #ef676533}
+#gameOverOverlay .dialog h2{color:#ffd0c2;text-shadow:3px 3px #702f42;animation:gameover-title .55s .15s both}
+#gameOverOverlay .dialog-kicker{color:#ff9b91}
+#gameOverOverlay .dialog::before{content:"";position:absolute;left:50%;top:-27px;width:54px;height:54px;transform:translateX(-50%) rotate(45deg);background:linear-gradient(135deg,#ffb0a0 0 44%,#8d4251 45%);border:3px solid #18253b;box-shadow:3px 3px #0d1728;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+#completeOverlay .dialog{border-color:#b9a15f;box-shadow:8px 8px #11192a,0 0 0 3px #ffe08a,0 0 42px #f7d47745}
+#completeOverlay .dialog::before,#completeOverlay .dialog::after{content:"";pointer-events:none;position:absolute;inset:-22px;background-image:radial-gradient(circle,#ffe08a 0 3px,transparent 4px),radial-gradient(circle,#9ce9bd 0 2px,transparent 3px),radial-gradient(circle,#8bdde7 0 3px,transparent 4px);background-size:61px 57px,83px 69px,97px 79px;background-position:0 0,19px 23px,41px 8px;animation:confetti-drift 3.8s ease-in-out infinite alternate}
+#completeOverlay .dialog::after{transform:rotate(17deg) scale(1.04);opacity:.5;animation-delay:-1.6s}
+#completeOverlay .dialog h2{color:#fff0a8;text-shadow:3px 3px #725532,0 0 18px #ffdb77aa}
+.result-stats span{transition:transform .2s,background .2s}
+.result-stats span:hover{transform:translateY(-3px);background:#203b58}
+@keyframes result-card-in{0%{opacity:0;transform:translateY(28px) scale(.88)}65%{opacity:1;transform:translateY(-4px) scale(1.025)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes gameover-title{0%{opacity:0;transform:translateX(-8px)}35%{transform:translateX(5px)}65%{transform:translateX(-2px)}100%{opacity:1;transform:translateX(0)}}
+@keyframes confetti-drift{from{background-position:0 0,19px 23px,41px 8px;transform:translateY(-5px)}to{background-position:18px 34px,0 3px,58px 25px;transform:translateY(7px)}}
+@media(prefers-reduced-motion:reduce){.overlay:not(.hidden) .dialog,#gameOverOverlay .dialog h2,#completeOverlay .dialog::before,#completeOverlay .dialog::after{animation:none!important}}
