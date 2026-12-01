@@ -41,8 +41,16 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
+      - name: Install Android SDK platform and build tools
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
       - name: Install build dependencies
         run: npm install --no-audit --no-fund
+
+      - name: Prepare the game files for Android
+        run: npm run prepare:android:web
 
       - name: Create the Android app project
         run: npx cap add android
