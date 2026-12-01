@@ -60,10 +60,10 @@ camera=Math.max(0,Math.min(world.length-W,player.x-W*.36));$('levelProgress').st
 for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=250*dt;p.life-=dt}particles=particles.filter(p=>p.life>0);if(player.x>world.length-100)complete()}
 function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
 function pixelCharacter(p){const x=Math.round(p.x),y=Math.round(p.y),run=Math.floor(p.anim*11)%4,air=p.pose==='jump'||p.pose==='fall',land=p.pose==='land',blink=p.pose==='hurt'&&Math.floor(frame/3)%2===0;ctx.save();if(p.invuln>0&&Math.floor(frame/4)%2===0)ctx.globalAlpha=.35;ctx.translate(x+9,y);if(p.face<0)ctx.scale(-1,1);
-const legA=air?-2:land?2:[0,1,3,1][run],legB=air?2:land?2:[2,0,1,3][run],arm=air?3:[0,2,0,-2][run];
+const airFrame=Math.floor(p.poseTime*9)%3;const legA=air?(p.pose==='jump'?[-3,-1,1][airFrame]:[1,2,0][airFrame]):land?2:[0,1,3,1][run],legB=air?(p.pose==='jump'?[1,2,0][airFrame]:[-1,1,2][airFrame]):land?2:[2,0,1,3][run],arm=p.pose==='jump'?[4,3,5][airFrame]:p.pose==='fall'?[-1,1,0][airFrame]:[0,2,0,-2][run];
 rect(-6,5,12,10,'#24445a');rect(-5,3,10,9,'#e7a36f');rect(-6,0,12,5,'#3b2e49');rect(-8,3,4,3,'#3b2e49');rect(4,3,4,3,'#3b2e49');
 rect(-3,6,2,2,'#fff3c9');rect(3,6,2,2,'#fff3c9');if(!blink){rect(-2,7,2,3,'#26324b');rect(3,7,2,3,'#26324b')}else rect(-2,8,2,1,'#26324b');
-rect(-6,13,12,8,'#59bd83');rect(-7,14,2,6,'#397b65');rect(5,14,2,6,'#397b65');rect(-7,14+arm,3,6,'#e7a36f');rect(5,14-arm,3,6,'#e7a36f');rect(-6,20,12,3,'#304d69');
+rect(-6,13+(p.pose==='idle'&&Math.floor(p.poseTime*3)%4===0?-1:0),12,8,'#59bd83');rect(-7,14,2,6,'#397b65');rect(5,14,2,6,'#397b65');rect(-7,14+arm,3,6,'#e7a36f');rect(5,14-arm,3,6,'#e7a36f');rect(-6,20,12,3,'#304d69');
 rect(-5,22+legA,4,4,'#e7a36f');rect(1,22+legB,4,4,'#e7a36f');rect(-6,25+legA,5,2,'#43354b');rect(1,25+legB,6,2,'#43354b');
 rect(-7,1,14,2,'#f6d16f');rect(-5,-2,10,3,'#f6d16f');rect(-2,-3,4,2,'#fff0ae');
 if(p.pose==='jump'){rect(-10,10,3,4,'#e7a36f');rect(7,8,3,4,'#e7a36f')}ctx.restore()}
