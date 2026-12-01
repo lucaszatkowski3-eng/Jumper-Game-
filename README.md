@@ -10,9 +10,9 @@ Enable GitHub Pages in **Settings → Pages → Deploy from a branch → main �
 
 ## Controls
 
-- Move: **A / D** or **← / →**
-- Jump: **Space**, **W**, **↑** or **Z**
-- Pause: **Esc**
+- Default keyboard: **A / D** and **Space**; all four actions can be remapped in Settings
+- Pause: **Esc** by default (customizable)
+- Control mode: automatic device detection, or manual keyboard / touch selection
 - Touch: on-screen controls on touch devices
 - Gamepad: left stick / D-pad to move; A, B or D-pad up to jump (browser support required)
 
@@ -23,7 +23,7 @@ Enable GitHub Pages in **Settings → Pages → Deploy from a branch → main �
 - Four visually distinct biomes: forest, desert, ice and lava
 - Different biome mechanics: forest bounce pads, desert wind, slippery ice and timed lava vents
 - Collectible crystals, patrolling enemies, hazards, goal flags and completion screens
-- Keyboard, touch and basic gamepad controls
+- Keyboard with customizable bindings, automatic/manual touch controls and basic gamepad support
 - Local save data and settings; no server or Firebase
 - Generated sound effects and offline cache
 
@@ -52,3 +52,13 @@ Coordinates use a virtual **480 × 270** canvas. To add a normal level, duplicat
 - `sw.js` — offline cache
 
 No external images, fonts, libraries or backend services are required.
+
+## Release checklist
+
+1. In GitHub, enable **Settings → Pages → Deploy from a branch → main → /(root)**.
+2. Open the published Pages URL on desktop and a touch device. Verify keyboard remapping, touch buttons, pause/resume, level completion and local save persistence.
+3. Test the install prompt / browser menu on supported mobile browsers. The web app manifest includes a scalable SVG icon; offline play becomes available after the first successful load and service-worker installation.
+4. Check the browser console and network panel for failed assets before announcing the release.
+5. Publish the release URL and version notes. This repository is a static web game; no server or account system is required.
+
+The current project is prepared for a web release, but final real-device/browser QA and a public launch announcement should be completed by the publisher before calling it fully tested.
