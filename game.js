@@ -47,18 +47,18 @@ function burst(x,y,color,n=8){if(!settings.effects)return;for(let i=0;i<n;i++)pa
 function overlaps(a,b){return a.x+a.w>b.x&&a.x<b.x+b.w&&a.y+a.h>b.y&&a.y<b.y+b.h}
 function inputState(){let left=keys.ArrowLeft||keys.KeyA||touch.left,right=keys.ArrowRight||keys.KeyD||touch.right,jump=keys.Space||keys.ArrowUp||keys.KeyW||keys.KeyZ||touch.jump;let gp=navigator.getGamepads?.()[0];if(gp){left=left||gp.axes[0]<-.35||gp.buttons[14]?.pressed;right=right||gp.axes[0]>.35||gp.buttons[15]?.pressed;jump=jump||gp.buttons[0]?.pressed||gp.buttons[1]?.pressed||gp.buttons[12]?.pressed}return{left,right,jump}}
 function update(dt){if(paused||!player.alive)return;elapsed+=dt;const input=inputState(),p=player,wasGround=p.ground;
-if(input.left){p.vx-=900*dt;p.face=-1}else if(input.right){p.vx+=900*dt;p.face=1}else p.vx*=Math.pow(.0007,dt);
-p.vx=Math.max(-158,Math.min(158,p.vx));
+if(input.left){p.vx-=900*dt;p.face=-1}else if(input.right){p.vx+=900*dt;p.face=1}else p.vx*=Math.pow(level.slippery?.16:.0007,dt);
+if(level.wind)p.vx+=Math.sin(elapsed*1.35)*30*dt;p.vx=Math.max(-178,Math.min(178,p.vx));
 if(input.jump&&!jumpWasDown)p.buffer=.13;jumpWasDown=input.jump;p.buffer=Math.max(0,p.buffer-dt);
 if(p.buffer>0&&(p.ground||p.coyote>0)){p.vy=-410;p.ground=false;p.coyote=0;p.buffer=0;p.pose="jump";p.poseTime=0;sound(350,.09,"square",.018);burst(p.x+6,p.y+21,BIOMES[worldIndex].accent,5)}
 p.vy=Math.min(620,p.vy+GRAVITY*dt);const oldY=p.y;p.x+=p.vx*dt;p.y+=p.vy*dt;p.ground=false;
-for(const plat of level.platforms){if(p.x+p.w>plat.x&&p.x<plat.x+plat.w&&oldY+p.h<=plat.y+5&&p.y+p.h>=plat.y&&p.vy>=0){p.y=plat.y-p.h;p.vy=0;p.ground=true}}
+for(const plat of level.platforms){if(p.x+p.w>plat.x&&p.x<plat.x+plat.w&&oldY+p.h<=plat.y+5&&p.y+p.h>=plat.y&&p.vy>=0){p.y=plat.y-p.h;p.vy=0;p.ground=true;if(level.springs?.some(s=>p.x+p.w>s[0]&&p.x<s[0]+s[2])){p.vy=-500;p.ground=false;sound(220,.12,"triangle",.025);burst(p.x+6,p.y+20,"#c7f18d",10)}}}
 if(p.ground&&!wasGround){p.land=.14;burst(p.x+6,p.y+21,"#e4dfbd",4);sound(145,.035,"triangle",.009)}
 if(!p.ground&&wasGround)p.coyote=.11;else p.coyote=Math.max(0,p.coyote-dt);
 p.x=Math.max(0,Math.min(level.length-p.w,p.x));if(p.y>H+70){gameOver();return}
 for(const c of level.crystals){c.phase+=dt*4;if(!c.taken&&Math.abs(p.x+6-c.x)<13&&Math.abs(p.y+10-(c.y+Math.sin(c.phase)*2.5))<17){c.taken=true;coins++;save.totalCoins++;persist();$("coinCount").textContent=String(coins).padStart(3,"0");sound(760,.08,"sine",.025);burst(c.x,c.y,"#fff0a5",9)}}
 for(const e of level.enemies){if(!e.alive)continue;e.x+=e.v*dt;if(e.x<e.min||e.x>e.max){e.x=Math.max(e.min,Math.min(e.max,e.x));e.v*=-1}const box={x:e.x,y:e.y,w:17,h:15};if(p.invuln<=0&&overlaps(p,box)){if(p.vy>55&&p.y+p.h<e.y+10){e.alive=false;p.vy=-255;sound(180,.1);burst(e.x+8,e.y,"#ffc778",11)}else{p.invuln=1.1;p.vx=p.x<e.x?-180:180;p.vy=-205;p.pose="hurt";p.poseTime=0;shake=5;sound(115,.16,"sawtooth",.035)}}}
-for(const h of level.hazards){if(overlaps(p,h)&&p.invuln<=0){p.invuln=.9;p.vy=-220;p.vx=-p.face*140;shake=5;sound(100,.1,"sawtooth",.02);burst(p.x+6,p.y+12,BIOMES[worldIndex].hazard,7)}}
+for(const h of level.hazards){if(overlaps(p,h)&&p.invuln<=0){p.invuln=.9;p.vy=-220;p.vx=-p.face*140;shake=5;sound(100,.1,"sawtooth",.02);burst(p.x+6,p.y+12,BIOMES[worldIndex].hazard,7)}}\nfor(const v of (level.vents||[])){v.phase=(elapsed+v.offset)%2.7;v.active=v.phase<.95;if(v.active&&overlaps(p,{x:v.x,y:v.y-v.h,w:v.w,h:v.h})&&p.invuln<=0){p.invuln=1;p.vy=-240;p.vx=-p.face*150;shake=5;burst(p.x+6,p.y+10,"#ff9b4d",10)}}
 if(p.invuln>0)p.invuln-=dt;p.anim+=dt*Math.abs(p.vx);p.poseTime+=dt;if(p.land>0)p.land-=dt;
 if(!p.ground)p.pose=p.vy<0?"jump":"fall";else if(p.land>0)p.pose="land";else if(Math.abs(p.vx)>14)p.pose="run";else p.pose="idle";
 camera=Math.max(0,Math.min(level.length-W,p.x-W*.36));const percent=Math.min(100,Math.floor(p.x/(level.length-50)*100));$("levelProgress").style.width=percent+"%";$("progressPercent").textContent=percent+"%";
@@ -96,7 +96,7 @@ for(const d of level.decor){if(d.x<camera-15||d.x>camera+W+15)continue;const x=M
 else if(b.kind==="desert"){R(x,y,2,d.size+5,"#9f6549");R(x-3,y+1,8,2,"#e2b875")}
 else if(b.kind==="ice"){R(x,y,2,d.size+4,"#eaffff");R(x-2,y+2,6,2,"#94c9dc")}
 else{R(x,y,3,d.size+4,"#f19a58");R(x-2,y+3,7,2,"#ffc66d")}}
-for(const p of level.platforms)platform(p);
+for(const p of level.platforms)platform(p);\nfor(const s of (level.springs||[])){R(s[0],s[1]-5,s[2],5,"#f2c56b");R(s[0]+4,s[1]-9,s[2]-8,4,"#fff0a5");R(s[0]+2,s[1]-1,4,4,"#e17d62");R(s[0]+s[2]-6,s[1]-1,4,4,"#e17d62")}\nfor(const v of (level.vents||[])){R(v.x,v.y,v.w,4,"#5a3441");if(v.active){for(let xx=v.x+2;xx<v.x+v.w;xx+=8)poly([[xx,v.y],[xx+4,v.y-v.h],[xx+8,v.y]],"#ff9b4d");R(v.x+v.w/2-3,v.y-v.h-4,6,4,"#ffd06b")}else{R(v.x+v.w/2-2,v.y-3,4,3,"#a85e50")}}
 for(const h of level.hazards){for(let x=h.x;x<h.x+h.w;x+=7)poly([[x,h.y+h.h],[x+3,h.y],[x+6,h.y+h.h]],b.hazard)}
 for(const c of level.crystals){if(c.taken)continue;const y=c.y+Math.sin(c.phase)*2.5;R(c.x-2,y-6,5,12,b.accent);R(c.x-5,y-2,10,5,"#fff5cf");R(c.x-1,y-4,2,8,"#fff")}
 for(const e of level.enemies){if(!e.alive)continue;const x=Math.round(e.x),y=Math.round(e.y),s=Math.sin(frame*.2+e.phase)*1.5;R(x+2,y+4+s,13,10,b.enemy);R(x,y+8+s,17,7,b.enemy);R(x+3,y+1+s,4,5,"#fff0c9");R(x+11,y+1+s,4,5,"#fff0c9");R(x+4,y+3+s,2,3,"#28334a");R(x+12,y+3+s,2,3,"#28334a");R(x+2,y+15+s,4,2,"#28334a");R(x+12,y+15+s,4,2,"#28334a")}
