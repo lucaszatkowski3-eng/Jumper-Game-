@@ -149,3 +149,15 @@ button *,.btn *,.world-card *,.level-node *{-webkit-user-select:none;user-select
 .thumb-storm{background:linear-gradient(#456d91,#d0e3e5)}.thumb-storm:before,.thumb-storm:after{background:#789eaf}.thumb-storm .thumb-hill{background:#6f94a5}.thumb-storm .thumb-hill.h2{background:#456d87}.thumb-storm .thumb-tree{background:#d6e5e5}.thumb-storm .thumb-tree:before{background:#a9c7d0}
 .thumb-crystal{background:linear-gradient(#252f55,#8392b9)}.thumb-crystal:before,.thumb-crystal:after{background:#54658f}.thumb-crystal .thumb-hill{background:#718bb0}.thumb-crystal .thumb-hill.h2{background:#8ad6ce}.thumb-crystal .thumb-tree{background:#6bd3ce}.thumb-crystal .thumb-tree:before{background:#c2fff3}
 @media(max-width:680px){.world-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Dedicated identity for the two new regions */
+.menu[data-biome="storm"]{background:linear-gradient(145deg,#243d58 0%,#638da5 52%,#c2d7d4 100%)}
+.menu[data-biome="crystal"]{background:linear-gradient(145deg,#222b4d 0%,#566b9a 52%,#9adbd2 100%)}
+.menu[data-biome="storm"] .hero-art{filter:hue-rotate(165deg) saturate(.8) brightness(1.05)}
+.menu[data-biome="crystal"] .hero-art{filter:hue-rotate(115deg) saturate(.95) brightness(.9)}
+.menu[data-biome="storm"] .wordmark h1 span{color:#d8f0ed}
+.menu[data-biome="crystal"] .wordmark h1 span{color:#a7fff0}
+.level-select[data-biome="storm"] .level-world-hero{background:linear-gradient(120deg,#304e68,#628ba3 65%,#a9c8ce)}
+.level-select[data-biome="crystal"] .level-world-hero{background:linear-gradient(120deg,#293454,#52638c 65%,#7cc7c0)}
+.level-select[data-biome="storm"] .map-scenery:before,.level-select[data-biome="storm"] .map-scenery:after{background:#668ca1}
+.level-select[data-biome="crystal"] .map-scenery:before,.level-select[data-biome="crystal"] .map-scenery:after{background:#667eaa}
