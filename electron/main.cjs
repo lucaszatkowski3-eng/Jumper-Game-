@@ -15,7 +15,7 @@ function createWindow() {
     autoHideMenuBar: true,
     backgroundColor: "#101a2b",
     title: "Jumpventure — Casual Games Studio",
-    icon: path.join(__dirname, "..", "..", "icon.ico"),
+    icon: path.join(__dirname, "..", "icon.ico"),
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,
@@ -38,7 +38,7 @@ function createWindow() {
     if (!url.startsWith("file://")) event.preventDefault();
   });
 
-  window.loadFile(path.join(__dirname, "..", "..", "index.html"));
+  window.loadFile(path.join(__dirname, "..", "index.html"));
 }
 
 app.whenReady().then(() => {
