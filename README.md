@@ -79,31 +79,25 @@ The project contains 30 level entries across six worlds. The first level of a wo
 The current project is prepared for a web release, but final real-device/browser QA and a public launch announcement should be completed by the publisher before calling it fully tested.
 
 
-## Release 4.1.1
-- Expanded to six worlds and 30 distinct level layouts.
-- Progressive difficulty through narrower platforms, longer gaps, more hazards and patrol enemies.
+## Release history
+
+### 2.2.1
+- Expanded the game to six worlds and 30 distinct level layouts.
 - Added Storm Archipelago and Crystal Catacombs with two final boss encounters.
 - Improved mobile tap behavior to prevent accidental text selection on game controls.
 
-
-## Release 4.1.1
+### 3.1.0
 - Added up to eight independent local player profiles on one device.
 - Each profile keeps its own level progress, unlocked worlds, collected crystal total and settings.
 - Existing single-player saves are migrated into the first profile automatically.
-- Added profile creation, switching and deletion, with a final-profile safety check.
 - Enlarged mobile controls with wider spacing, thumb-friendly positioning and improved press feedback.
-- Increased the service-worker cache version to v13.
 
+### 3.2.2
+- Rebuilt all 30 level routes with smoother height transitions and more deliberate finish areas.
+- Replaced oversized empty finish runways with a short approach platform and a clearly defined destination island.
+- Added dedicated boss arenas and refined hazard placement.
 
-## Release 4.1.1
-- Rebuilt all 30 level routes with smoother height transitions and a more consistent difficulty curve.
-- Replaced the oversized empty finish runway with a short approach platform and a clearly defined destination island.
-- Added more deliberate finish placement and dedicated boss arenas without overlapping duplicate platforms.
-- Refined hazard and enemy placement to keep the final approach readable.
-- Updated the game version and offline cache to 4.1.1 / v13.
-
-
-## Release 4.1.1
+### 4.1.1
 - Refined the interface hierarchy, profile management and in-game heart HUD.
 - Player names for all up to eight local profiles can now be edited directly in Settings.
 - Losing a heart no longer sends the player back to the start: ordinary hits apply knockback and temporary invulnerability; falling returns to the latest safe platform.
