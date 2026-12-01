@@ -20,18 +20,21 @@ Enable GitHub Pages in **Settings → Pages → Deploy from a branch → main �
 
 - Studio intro, animated title screen and responsive interface
 - Pixel-art rendering with idle, run, jump, fall, landing, hurt and blink poses
-- Four visually distinct biomes: forest, desert, ice and lava\n- 20 playable sections: five progressive levels in each of four worlds\n- Unlockable world journey: finish all five levels in a region to unlock the next\n- Interactive level map with completion states and a world-themed main menu
-- Different biome mechanics: forest bounce pads, desert wind, slippery ice and timed lava vents
+- Six visually distinct worlds: forest, desert, ice, lava, storm archipelago and crystal catacombs
+- 30 distinct playable sections: five progressively harder levels in each world
+- Unlockable world journey: finish all five levels in a region to unlock the next
+- Interactive level map with completion states and a world-themed main menu
+- Different biome mechanics: forest bounce pads, desert and storm wind, slippery ice and crystals, timed lava vents
 - Collectible crystals, patrolling enemies, hazards, goal flags and completion screens
 - Keyboard with customizable bindings, automatic/manual touch controls and basic gamepad support
 - Local save data and settings; no server or Firebase
 - Configurable sound volume, reduced-motion mode and optional camera shake
-- Final-world boss encounter with a dedicated castle arena
+- Two end-boss encounters with dedicated arenas and health bars
 - Generated sound effects and offline cache
 
 ## Adding levels
 
-Level content is kept separate in **`levels.js`**. The engine reads one level object per entry in `window.JUMPVENTURE_LEVELS`.
+Level content is kept separate in **`levels.js`**. The engine reads one level object per entry in `window.JUMPVENTURE_LEVELS`. The library currently contains 30 entries across six worlds.
 
 Each level defines:
 - `id`, `world`, `title`, `subtitle`, `length`
@@ -40,11 +43,19 @@ Each level defines:
 - `crystals`: arrays of `[x, y]`
 - `enemies`: arrays of `[x, y, patrolMin, patrolMax]`
 - `hazards`: arrays of `[x, y, width, height]`
-- Optional biome data such as `springs`, `wind`, `slippery` or `vents`
+- Optional biome data such as `springs`, `wind`, `slippery`, `vents`, `gravityScale` or `boss`
 
-Coordinates use a virtual **480 × 270** canvas. To add a normal level, duplicate a level object, give it a unique `id`, update its geometry and insert it into the array. Keep `world` between 0 and 3 to select its biome. The renderer, physics, HUD, controls and save system are shared.
+Coordinates use a virtual **480 × 270** canvas. To add a normal level, duplicate a level object, give it a unique `id`, update its geometry and insert it into the array. Keep `world` between 0 and 5 to select its biome. The renderer, physics, HUD, controls and save system are shared.
 
-## Version information\n\n- Current game version: **2.2.1**\n- Build date: **2026-12-01**\n- Distribution: static web game / installable PWA\n- Save data: browser-local storage; it is not synchronized between devices.\n- Offline mode: available after the first successful load and service-worker installation.\n\n## Files
+## Version information
+
+- Current game version: **2.2.1**
+- Build date: **2026-12-01**
+- Distribution: static web game / installable PWA
+- Save data: browser-local storage; it is not synchronized between devices.
+- Offline mode: available after the first successful load and service-worker installation.
+
+## Files
 
 - `index.html` — screens and interface structure
 - `styles.css` — responsive visual design
@@ -63,7 +74,9 @@ No external images, fonts, libraries or backend services are required.
 4. Check the browser console and network panel for failed assets before announcing the release.
 5. Publish the release URL and version notes. This repository is a static web game; no server or account system is required.
 
-The current project includes 20 level entries across four worlds. The first level of a world is available when that world is unlocked; each following level opens after completing the previous one. Finish all five levels to unlock the next world. Progress is stored locally in the browser.\n\nThe current project is prepared for a web release, but final real-device/browser QA and a public launch announcement should be completed by the publisher before calling it fully tested.
+The current project includes 20 level entries across four worlds. The first level of a world is available when that world is unlocked; each following level opens after completing the previous one. Finish all five levels to unlock the next world. Progress is stored locally in the browser.
+
+The current project is prepared for a web release, but final real-device/browser QA and a public launch announcement should be completed by the publisher before calling it fully tested.
 
 
 ## Release 2.2.1
