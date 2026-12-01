@@ -161,3 +161,17 @@ button *,.btn *,.world-card *,.level-node *{-webkit-user-select:none;user-select
 .level-select[data-biome="crystal"] .level-world-hero{background:linear-gradient(120deg,#293454,#52638c 65%,#7cc7c0)}
 .level-select[data-biome="storm"] .map-scenery:before,.level-select[data-biome="storm"] .map-scenery:after{background:#668ca1}
 .level-select[data-biome="crystal"] .map-scenery:before,.level-select[data-biome="crystal"] .map-scenery:after{background:#667eaa}
+
+/* Release 3.1.0: ergonomische Touch-Steuerung und lokale Spielerprofile */
+.profile-tools{display:flex;align-items:center;gap:7px;padding:5px 7px;background:#172941b8;border:1px solid #ffffff30}
+.profile-tools>span{font-size:8px;color:#ffe7b0;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile-tools select{max-width:112px;min-width:76px;padding:7px 22px 7px 8px;background:#263d58;color:#fff0c9;border:1px solid #71849a;font:9px var(--pixel)}
+.profile-tools button{width:29px;height:29px;border:1px solid #9aabbb;background:#ffc95e;color:#172941;font:bold 17px var(--pixel);touch-action:manipulation}
+.touch-controls{bottom:max(22px,env(safe-area-inset-bottom));padding:0 clamp(20px,5vw,54px);align-items:flex-end}
+.touch-left{gap:16px;align-items:flex-end}
+.touch-controls button{width:82px;height:82px;border-width:3px;border-radius:18px;font-size:25px;box-shadow:0 5px 0 #101a2b,0 8px 18px #07101e80;background:linear-gradient(145deg,#405d80,#263d5b);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+.touch-controls button:active{transform:translateY(3px);box-shadow:0 2px 0 #101a2b;background:#58799c}
+.touch-controls .jump-btn{width:96px;height:96px;border-radius:50%;font-size:31px;background:linear-gradient(145deg,#ffe18a,#f3b844);color:#1c2a42;box-shadow:0 6px 0 #9c7130,0 9px 20px #07101e80}
+.touch-controls .jump-btn:active{background:#ffcf65;box-shadow:0 2px 0 #9c7130}
+@media(max-width:680px){.top-actions{gap:7px}.profile-tools{gap:4px;padding:4px}.profile-tools>span{display:none}.profile-tools select{max-width:92px;min-width:68px;font-size:8px}.profile-tools button{width:26px;height:26px}.touch-controls{padding:0 17px;bottom:max(24px,env(safe-area-inset-bottom))}.touch-left{gap:12px}.touch-controls button{width:clamp(68px,18vw,82px);height:clamp(68px,18vw,82px);font-size:23px}.touch-controls .jump-btn{width:clamp(82px,21vw,96px);height:clamp(82px,21vw,96px);font-size:29px}}
+@media(max-height:430px) and (orientation:landscape){.touch-controls{bottom:max(9px,env(safe-area-inset-bottom));padding:0 20px}.touch-left{gap:10px}.touch-controls button{width:64px;height:64px}.touch-controls .jump-btn{width:74px;height:74px}}
