@@ -84,7 +84,7 @@ jobs:
           name: Jumpventure-5.0.1-Windows
           path: dist/Jumpventure-5.0.1-Windows-Portable.exe
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 90
 
       - name: Remove retired mobile package from the release
         shell: pwsh
