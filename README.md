@@ -94,14 +94,14 @@ The web game and the Windows desktop package should be tested on real target dev
 
 ## Download the Windows version from GitHub Actions
 
-The repository is public, so visitors can open the workflow and download its build artifact without signing in:
+The repository is public. GitHub's Actions website currently requires visitors to be signed in to download workflow artifacts through the browser interface. The artifact is available here for signed-in users:
 
 1. Open [Actions — Build Jumpventure for Windows](https://github.com/lucaszatkowski3-eng/Jumper-Game-/actions/workflows/build-windows.yml).
 2. Select the latest successful **Build Jumpventure for Windows** run.
 3. Scroll to **Artifacts** at the bottom of the run summary.
 4. Select **Jumpventure-5.0.1-Windows** to download the ZIP containing the portable Windows EXE.
 
-The artifact is retained for **90 days**. For a permanent download link, use the Windows EXE attached to the [latest GitHub Release](https://github.com/lucaszatkowski3-eng/Jumper-Game-/releases/latest).
+For visitors without a GitHub account, use the public [Windows download on the Releases page](https://github.com/lucaszatkowski3-eng/Jumper-Game-/releases/latest). That download does not require signing in. Actions artifacts are retained for **90 days**.
 
 ## Windows desktop build
 
