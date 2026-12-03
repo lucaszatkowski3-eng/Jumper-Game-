@@ -92,6 +92,17 @@ The web game and the Windows desktop package should be tested on real target dev
 - Hardened touch input with pointer tracking, multi-pointer-safe release handling and cleanup on pointer cancellation, lost capture, window blur and tab visibility changes.
 - Updated the offline cache and all release metadata to version 5.0.1.
 
+## Download the Windows version from GitHub Actions
+
+The repository is public, so visitors can open the workflow and download its build artifact without signing in:
+
+1. Open [Actions — Build Jumpventure for Windows](https://github.com/lucaszatkowski3-eng/Jumper-Game-/actions/workflows/build-windows.yml).
+2. Select the latest successful **Build Jumpventure for Windows** run.
+3. Scroll to **Artifacts** at the bottom of the run summary.
+4. Select **Jumpventure-5.0.1-Windows** to download the ZIP containing the portable Windows EXE.
+
+The artifact is retained for **90 days**. For a permanent download link, use the Windows EXE attached to the [latest GitHub Release](https://github.com/lucaszatkowski3-eng/Jumper-Game-/releases/latest).
+
 ## Windows desktop build
 
 - The Windows version wraps the same `index.html`, `styles.css`, `game.js` and `levels.js` files in Electron; gameplay and levels are not forked.
