@@ -51,7 +51,7 @@ Coordinates use a virtual **480 × 270** canvas. To add a normal level, duplicat
 
 - Current game version: **5.0.1**
 - Build date: **2026-12-01**
-- Distribution: GitHub Pages web game / installable PWA + portable Windows x64 desktop app + Android APK
+- Distribution: GitHub Pages web game / installable PWA + portable Windows x64 desktop app
 - Save data: up to eight separate local player profiles in browser storage; not synchronized between devices.
 - Offline mode: available after the first successful load and service-worker installation.
 
@@ -92,18 +92,10 @@ The web game and the Windows desktop package should be tested on real target dev
 - Hardened touch input with pointer tracking, multi-pointer-safe release handling and cleanup on pointer cancellation, lost capture, window blur and tab visibility changes.
 - Updated the offline cache and all release metadata to version 5.0.1.
 
-## Android app build
-
-- The Android app uses Capacitor and packages the same game files as the website and Windows app; it does not create a separate game version.
-- GitHub Actions builds an installable Android APK named `Jumpventure-5.0.1-Android.apk` on pushes to `main` that change game or Android-build files.
-- The APK is debug-signed for direct installation on Android devices. It is suitable for testing and sideloading; a Play Store release needs a separately managed private release-signing key.
-- Android app data is stored locally on the device and is separate from browser and Windows saves.
-- Android support follows Capacitor 8 requirements (Android 7 / API 24 or later).
-
 ## Windows desktop build
 
 - The Windows version wraps the same `index.html`, `styles.css`, `game.js` and `levels.js` files in Electron; gameplay and levels are not forked.
-- GitHub Actions builds a portable x64 executable named `Jumpventure-5.0.1-Windows-Portable.exe` on pushes to `main` that change game or desktop-build files.
+- GitHub Actions builds a portable x64 executable named `Jumpventure-5.0.1-Windows-Portable.exe` on pushes to `main` that change game or desktop-build files. The workflow verifies the output file and its Windows PE signature before uploading or publishing it.
 - The workflow publishes the executable to the GitHub Release `v5.0.1`; it can also be started manually from the Actions tab.
 - No installer or administrator permission is required. Windows SmartScreen may still show an unknown-publisher warning because the executable is not code-signed.
 - Desktop and browser saves are stored separately on the device. The GitHub Pages version remains available as an independent backup.

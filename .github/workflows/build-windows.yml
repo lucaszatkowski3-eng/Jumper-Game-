@@ -23,6 +23,7 @@ permissions:
 jobs:
   build-windows:
     runs-on: windows-latest
+    timeout-minutes: 25
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -33,10 +34,49 @@ jobs:
           node-version: 24
 
       - name: Install build dependencies
-        run: npm install --no-audit --no-fund
+        run: npm install --no-audit --no-fund --no-progress
 
       - name: Build portable Windows executable
         run: npm run dist:win
+
+      - name: Verify Windows executable
+        shell: pwsh
+        run: |
+          $exe = "dist/Jumpventure-5.0.1-Windows-Portable.exe"
+          if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) {
+            throw "Windows EXE was not created: $exe"
+          }
+
+          $file = Get-Item -LiteralPath $exe
+          if ($file.Length -lt 1MB) {
+            throw "Windows EXE is unexpectedly small ($($file.Length) bytes)."
+          }
+
+          $stream = [System.IO.File]::OpenRead($file.FullName)
+          try {
+            $reader = [System.IO.BinaryReader]::new($stream)
+            if ($reader.ReadUInt16() -ne 0x5A4D) {
+              throw "The output does not have a valid Windows executable header (MZ)."
+            }
+            $stream.Position = 0x3C
+            $peOffset = $reader.ReadInt32()
+            if ($peOffset -lt 64 -or $peOffset -gt ($stream.Length - 4)) {
+              throw "The Windows executable header offset is invalid."
+            }
+            $stream.Position = $peOffset
+            $signature = [System.BitConverter]::ToString($reader.ReadBytes(4))
+            if ($signature -ne "50-45-00-00") {
+              throw "The output does not contain a valid Windows PE signature."
+            }
+          }
+          finally {
+            $stream.Dispose()
+          }
+
+          $hash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash
+          Write-Host "Verified Windows executable: $($file.Name)"
+          Write-Host "Size: $($file.Length) bytes"
+          Write-Host "SHA256: $hash"
 
       - name: Upload executable as workflow artifact
         uses: actions/upload-artifact@v4
