@@ -22,14 +22,14 @@ Enable GitHub Pages in **Settings → Pages → Deploy from a branch → main �
 - Pixel-art rendering with idle, run, jump, fall, landing, hurt and blink poses
 - Nine visually distinct worlds: forest, desert, ice, lava, storm archipelago, crystal catacombs, moss ruins, deep-sea trench and star wilderness
 - 54 distinct playable sections: six stages in each world, ending in a dedicated boss encounter, with a continuous difficulty curve across all nine worlds
-- Unlockable world journey: finish all five levels in a region to unlock the next
+- Unlockable world journey: finish all six levels, including the world boss, to unlock the next
 - Interactive level map with completion states and a world-themed main menu
 - Different biome mechanics: forest bounce pads, desert and storm wind, slippery ice and crystals, timed lava vents
 - Collectible crystals, patrolling enemies, hazards, goal flags and completion screens
 - Keyboard with customizable bindings, automatic/manual touch controls and basic gamepad support
 - Up to eight local player profiles with separate progress, crystals and settings; no server or Firebase
 - Configurable sound volume, reduced-motion mode and optional camera shake
-- Three end-boss encounters with dedicated arenas and health bars
+- Nine world-finale boss encounters with dedicated arenas and health bars
 - Generated sound effects and offline cache
 
 ## Adding levels
