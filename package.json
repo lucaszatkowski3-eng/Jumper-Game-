@@ -32,7 +32,8 @@
       "icon.ico",
       "sw.js",
       "electron/main.cjs",
-      "package.json"
+      "package.json",
+      "studio-mark.svg"
     ],
     "win": {
       "target": [
