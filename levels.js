@@ -1,5 +1,5 @@
-/* Jumpventure Level Library · Release 4.2.2
-   45 hand-shaped platform routes with a continuous, balanced difficulty curve.
+/* Jumpventure Level Library · Release 6.0.0
+   54 handcrafted-and-assembled platform routes across nine worlds, including nine finale boss stages.
    Coordinates use a 480 × 270 virtual canvas. Platforms: [x,y,width,height].
 */
 (() => {
@@ -15,11 +15,13 @@
   {id:"ocean",kind:"ocean",decor:"ocean",music:"ocean",wind:true,names:["LICHT UNTER WASSER","DIE KORALLENBRÜCKE","DURCH DEN BLAUEN GRABEN","DIE VERSUNKENE STADT","ABGRUND DER GEZEITEN"],sub:"Leuchtende Korallen, Strömungen und uralte Tiefsee-Ruinen",heights:[[200,180,198,172,190,165,190,160,184,210],[192,170,188,162,182,155,184,154,178,210],[185,162,180,152,174,145,178,148,170,210],[178,154,172,144,166,138,172,142,164,210],[170,146,164,136,158,130,166,136,158,210]],gaps:[46,49,52,55,58],widths:[110,104,98,92,86],mechanic:"wind"},
   {id:"cosmic",kind:"cosmic",decor:"cosmic",music:"cosmic",slippery:true,names:["DAS ERSTE STERNENFELD","ZWISCHEN DEN ASTEROIDEN","DER NEBELKORRIDOR","DIE SCHWARZE SONNE","AM ENDE DES UNIVERSUMS"],sub:"Schwebende Gesteinsinseln, Sternennebel und kosmische Anomalien",heights:[[195,174,192,166,186,158,188,154,180,210],[188,164,182,154,176,148,180,148,172,210],[180,156,174,146,168,140,174,142,166,210],[172,148,166,138,160,132,168,136,160,210],[164,140,158,130,152,124,162,130,154,210]],gaps:[47,50,53,56,59],widths:[108,102,96,90,84],mechanic:"crystal"}
  ];
+ const finaleNames=["DIE WURZEL DES URWALDS","DAS HERZ DER DÜNEN","DER EWIGE GIPFEL","DER FEUERTHRON","DAS AUGE DES STURMS","DIE KRONE DER KRISTALLE","DER VERGESSENE KÖNIG","DER ABGRUNDWÄCHTER","DAS LETZTE STERNENTOR"];
+ const bossNames=["WURZELWÄCHTER","DÜNENKOLLOSS","FROSTRIESE","MAGMAKÖNIG","STURM-TITAN","KRISTALLWÄCHTER","STEINHÜTER","TIEFSEEVORSTEHER","ASTRALER HÜTER"];
  const levels=[];
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
  worlds.forEach((world,w)=>{
-  for(let n=0;n<5;n++){
-   const difficulty=w*5+n,heights=world.heights[n],platforms=[[0,225,230,45]],crystals=[[105,187]],enemies=[],hazards=[],vents=[],springs=[];
+  for(let n=0;n<6;n++){
+   const difficulty=w*5+Math.min(n,5),heights=world.heights[Math.min(n,4)],platforms=[[0,225,230,45]],crystals=[[105,187]],enemies=[],hazards=[],vents=[],springs=[];
    let x=230,lastY=225;
    for(let i=0;i<10;i++){
     const variation=((i*7+w*3+n*5)%5)-2;
@@ -47,21 +49,21 @@
    platforms.push([Math.round(approachX),approachY,72,14]);
    const finalX=approachX+72+34+difficulty*.18;
    const finalY=clamp(approachY+((w+n)%3-1)*4,150,210);
-   const isBoss=n===4&&(w===3||w===5||w===8);
+   const isBoss=n===5;
    const finalWidth=isBoss?230:184;
    platforms.push([Math.round(finalX),finalY,finalWidth,50]);
    crystals.push([Math.round(finalX+48),finalY-29],[Math.round(finalX+92),finalY-29]);
    const goalX=Math.round(finalX+(isBoss?190:145));
-   const level={id:world.id+"-"+String(n+1).padStart(2,"0"),world:w,difficulty,title:world.names[n],subtitle:world.sub+" · Abschnitt "+(n+1),section:n+1,length:goalX+95,start:{x:28,y:180},goal:{x:goalX,y:finalY},platforms,crystals,enemies,hazards,vents,springs,decor:world.decor,music:world.music};
+   const level={id:world.id+"-"+String(n+1).padStart(2,"0"),world:w,difficulty,title:n===5?finaleNames[w]:world.names[n],subtitle:world.sub+" · Abschnitt "+(n+1),section:n+1,parTime:Math.round(55+difficulty*1.3),length:goalX+95,start:{x:28,y:180},goal:{x:goalX,y:finalY},platforms,crystals,enemies,hazards,vents,springs,decor:world.decor,music:world.music};
    if(world.wind)level.wind=true;
    if(world.slippery)level.slippery=true;
    if(w===5)level.gravityScale=.9;if(w===7)level.gravityScale=.94;if(w===8)level.gravityScale=.88;
    if(n>=2&&platforms[5])hazards.push([platforms[5][0]+24,platforms[5][1]-9,20,9]);
    if(n>=3&&platforms[8])hazards.push([platforms[8][0]+platforms[8][2]/2,platforms[8][1]-9,22,9]);
    if(isBoss){
-    const bossName=w===3?"WÄCHTER DES GLUTKERNS":w===5?"KRISTALLWÄCHTER":"ASTRALER HÜTER";
-    const hp=w===3?3:w===5?5:6;
-    level.boss={name:bossName,x:finalX+88,y:finalY-39,min:finalX+34,max:finalX+139,hp,maxHp:hp,speed:w===3?38:w===5?48:56};
+    const bossName=bossNames[w];
+    const hp=3+Math.floor(w/2);
+    level.boss={name:bossName,x:finalX+88,y:finalY-39,min:finalX+34,max:finalX+139,hp,maxHp:hp,speed:38+w*2};
    }
    levels.push(level);
   }
