@@ -1,13 +1,13 @@
 {
   "name": "Jumpventure — Casual Games Studio",
   "short_name": "Jumpventure",
-  "description": "Ein Platformer-Abenteuer von Casual Games Studio.",
+  "description": "Ein Platformer-Abenteuer mit 54 Leveln und neun Welten von Casual Games Studio.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#101a2b",
-  "theme_color": "#101a2b",
+  "theme_color": "#12243a",
   "icons": [
     {
       "src": "./icon.svg",
