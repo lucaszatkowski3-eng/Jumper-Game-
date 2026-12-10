@@ -46,10 +46,10 @@ const html = fs.readFileSync("index.html", "utf8");
 const game = fs.readFileSync("game.js", "utf8");
 const serviceWorker = fs.readFileSync("sw.js", "utf8");
 const packageJson = JSON.parse(fs.readFileSync("package.json", "utf8"));
-const htmlIds = [...html.matchAll(/\\bid="([^"]+)"/g)].map(match => match[1]);
+const htmlIds = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
 assert.equal(new Set(htmlIds).size, htmlIds.length, "HTML element IDs must be unique");
 const htmlIdSet = new Set(htmlIds);
-for (const [, id] of game.matchAll(/\\$\\("([^"]+)"\\)/g)) {
+for (const [, id] of game.matchAll(/\$\("([^"]+)"\)/g)) {
   assert.ok(htmlIdSet.has(id), `Game code refers to missing HTML element #${id}`);
 }
 const gameVersion = game.match(/GAME_VERSION="([^"]+)"/)?.[1];
