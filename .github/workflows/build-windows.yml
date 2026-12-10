@@ -1,4 +1,4 @@
-name: Build Jumpventure for Windows
+name: Build Jumpventure 6.0.0 for Windows
 
 on:
   push:
@@ -10,6 +10,7 @@ on:
       - "levels.js"
       - "manifest.webmanifest"
       - "icon.svg"
+      - "studio-mark.svg"
       - "sw.js"
       - "electron/**"
       - "scripts/**"
@@ -20,10 +21,14 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: jumpventure-windows-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-windows:
     runs-on: windows-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -36,13 +41,16 @@ jobs:
       - name: Install build dependencies
         run: npm install --no-audit --no-fund --no-progress
 
+      - name: Validate game logic, levels and JavaScript
+        run: npm test
+
       - name: Build portable Windows executable
         run: npm run dist:win
 
       - name: Verify Windows executable
         shell: pwsh
         run: |
-          $exe = "dist/Jumpventure-5.0.1-Windows-Portable.exe"
+          $exe = "dist/Jumpventure-6.0.0-Windows-Portable.exe"
           if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) {
             throw "Windows EXE was not created: $exe"
           }
@@ -78,39 +86,33 @@ jobs:
           Write-Host "Size: $($file.Length) bytes"
           Write-Host "SHA256: $hash"
 
-      - name: Upload executable as workflow artifact
+      - name: Upload executable as public workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Jumpventure-5.0.1-Windows
-          path: dist/Jumpventure-5.0.1-Windows-Portable.exe
+          name: Jumpventure-6.0.0-Windows
+          path: dist/Jumpventure-6.0.0-Windows-Portable.exe
           if-no-files-found: error
           retention-days: 90
 
-      - name: Remove retired mobile package from the release
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          $legacyAsset = "Jumpventure-5.0.1-" + "Android.apk"
-          $assetNames = gh release view v5.0.1 --json assets --jq '.assets[].name'
-          if ($assetNames -contains $legacyAsset) {
-            gh release delete-asset v5.0.1 $legacyAsset --yes
-            Write-Host "Removed retired package: $legacyAsset"
-          } else {
-            Write-Host "No retired mobile package found."
-          }
-
-      - name: Publish Windows download
+      - name: Publish Windows release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v5.0.1
+          tag_name: v6.0.0
           target_commitish: main
-          name: Jumpventure 5.0.1 — Windows
+          name: Jumpventure 6.0.0 — The Expanded Adventure
           body: |
-            Portable Windows build of Jumpventure 5.0.1.
-            Download the EXE, save it locally and double-click to play.
-            The GitHub Pages web version remains available as a separate backup.
-          files: dist/Jumpventure-5.0.1-Windows-Portable.exe
+            Jumpventure 6.0.0 by Casual Games Studio.
+
+            - 9 worlds and 54 levels
+            - 9 original finale boss encounters
+            - New studio identity and refreshed interface
+            - Improved movement, moving-platform support and animation feedback
+            - Level ratings with a three-star scoring system
+            - Automated validation before the Windows build is published
+
+            Download the portable Windows x64 executable below. No installer is required.
+            The browser version remains available on GitHub Pages.
+          files: dist/Jumpventure-6.0.0-Windows-Portable.exe
           overwrite_files: true
           fail_on_unmatched_files: true
           make_latest: true
