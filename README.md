@@ -100,6 +100,8 @@ The web game and the Windows desktop package should be tested on real target dev
 - Improved moving-platform physics so the character is carried with the platform instead of sliding off because of relative movement.
 - Refined character animation timing, landing squash/stretch, idle movement and visual feedback.
 - Rebuilt the Casual Games Studio emblem and Jumpventure app icon as original vector artwork.
+- Reworked the main menu into a colorful, animated platform-adventure hub with floating blocks, coins, a pipe landmark, layered hills and a clearer world-selection layout.
+- Upgraded the in-game explorer sprite, enemy sprites, glowing crystal pickups and parallax scenery for a richer pixel-art presentation.
 - Refreshed the main menu, world cards, level map, HUD, result screen and responsive styling.
 - Preserved existing progress by keeping the original 45 level IDs and migrating old numeric continue positions to the expanded campaign.
 - Added automated validation for level count, boss placement, unique IDs, route geometry and JavaScript syntax.
