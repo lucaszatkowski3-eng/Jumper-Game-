@@ -73,7 +73,7 @@
 .level-node.boss{width:128px;min-height:130px;border:3px solid #f0c77b;background:linear-gradient(145deg,#715043,#382c3e);box-shadow:0 6px #171827,0 0 0 5px #d4a65c44}
 .level-node.boss:before{content:"";width:26px;height:23px;background:linear-gradient(90deg,#e5b66e 0 25%,#f7d58d 25% 75%,#e5b66e 75%);clip-path:polygon(0 100%,0 30%,25% 30%,25% 0,75% 0,75% 30%,100% 30%,100% 100%);margin-bottom:1px}
 .level-node.boss .node-number{display:none}.level-node:disabled{opacity:.52;filter:grayscale(.7)}
-.map-hero-marker{position:absolute;z-index:5;width:29px;height:35px;left:8%;top:62%;transform:translate(-50%,-135%);transition:left .7s cubic-bezier(.2,.8,.2,1),top .7s cubic-bezier(.2,.8,.2,1);pointer-events:none;filter:drop-shadow(2px 3px 0 #111)}
+.map-hero-marker{position:absolute;z-index:5;width:29px;height:35px;left:10%;top:64%;transform:translate(-50%,-135%);transition:left .7s cubic-bezier(.2,.8,.2,1),top .7s cubic-bezier(.2,.8,.2,1);pointer-events:none;filter:drop-shadow(2px 3px 0 #111)}
 .map-hero-marker:before{content:"";position:absolute;left:7px;top:3px;width:16px;height:17px;background:#e6a16c;border:3px solid #283449;box-shadow:0 -6px 0 -1px #49364b,0 13px 0 -2px #55bb82}
 .map-hero-marker:after{content:"";position:absolute;left:8px;top:20px;width:16px;height:11px;background:#55bb82;border:2px solid #283449;box-shadow:0 10px 0 -2px #e45f55}
 .map-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:7px;color:#c3d0dc;letter-spacing:.5px;margin:4px 0 0}
