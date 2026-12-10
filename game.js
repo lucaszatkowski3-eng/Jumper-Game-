@@ -1,7 +1,7 @@
 (() => {
 "use strict";
 const $=id=>document.getElementById(id),canvas=$("gameCanvas"),ctx=canvas.getContext("2d",{alpha:false});
-const W=480,H=270,GRAVITY=1050,MAX_DT=.032,STORE="jumpventure-save-v5",PROFILE_STORE="jumpventure-profiles-v1",GAME_VERSION="6.0.0",CACHE_VERSION="jumpventure-v19",BUILD_DATE="10.12.2026";
+const W=480,H=270,GRAVITY=1050,MAX_DT=.032,STORE="jumpventure-save-v5",PROFILE_STORE="jumpventure-profiles-v1",GAME_VERSION="6.0.0",CACHE_VERSION="jumpventure-v20",BUILD_DATE="10.12.2026";
 const DEFAULT_BINDINGS={left:"KeyA",right:"KeyD",jump:"Space",pause:"Escape"};
 const BIOMES=[
  {name:"GRÜNE HÖHEN",sub:"DER RUF DES WALDES",region:"WALDREGION",portal:"#3e795f",sky:["#70b5bf","#d0dcae"],far:"#91b69a",mid:"#527e68",near:"#315c4d",ground:"#765b45",top:"#9acb70",rock:"#59483e",accent:"#ffe18b",enemy:"#c77c58",hazard:"#d85c52",kind:"forest"},
