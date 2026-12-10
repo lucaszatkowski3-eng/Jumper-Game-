@@ -42,4 +42,23 @@ for (const path of ["game.js", "levels.js", "electron/main.cjs", "scripts/create
   assert.equal(result.status, 0, `Syntax check failed for ${path}: ${result.stderr}`);
 }
 
+const html = fs.readFileSync("index.html", "utf8");
+const game = fs.readFileSync("game.js", "utf8");
+const serviceWorker = fs.readFileSync("sw.js", "utf8");
+const packageJson = JSON.parse(fs.readFileSync("package.json", "utf8"));
+const htmlIds = [...html.matchAll(/\\bid="([^"]+)"/g)].map(match => match[1]);
+assert.equal(new Set(htmlIds).size, htmlIds.length, "HTML element IDs must be unique");
+const htmlIdSet = new Set(htmlIds);
+for (const [, id] of game.matchAll(/\\$\\("([^"]+)"\\)/g)) {
+  assert.ok(htmlIdSet.has(id), `Game code refers to missing HTML element #${id}`);
+}
+const gameVersion = game.match(/GAME_VERSION="([^"]+)"/)?.[1];
+const cacheVersion = game.match(/CACHE_VERSION="([^"]+)"/)?.[1];
+const serviceWorkerVersion = serviceWorker.match(/CACHE='([^']+)'/)?.[1];
+assert.equal(packageJson.version, "6.0.0", "Package version must match release");
+assert.equal(gameVersion, packageJson.version, "Game version must match package version");
+assert.equal(cacheVersion, serviceWorkerVersion, "Game and service-worker caches must match");
+assert.ok(html.includes('src="studio-mark.svg"'), "The studio emblem must be used in the interface");
+assert.ok(packageJson.build.files.includes("studio-mark.svg"), "The Windows package must include the studio emblem");
+assert.ok(serviceWorker.includes("'./studio-mark.svg'"), "The offline cache must include the studio emblem");
 console.log("Jumpventure 6.0.0 validation passed: 54 levels, 9 boss finales, unique IDs, valid routes and JavaScript syntax.");
