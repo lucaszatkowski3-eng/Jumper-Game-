@@ -63,7 +63,7 @@
    if(isBoss){
     const bossName=bossNames[w];
     const hp=3+Math.floor(w/2);
-    level.boss={name:bossName,x:finalX+88,y:finalY-39,min:finalX+34,max:finalX+139,hp,maxHp:hp,speed:38+w*2};
+    level.boss={name:bossName,x:finalX+88,y:finalY-39,min:finalX+34,max:finalX+139,hp,maxHp:hp,speed:38+w*2,pattern:w%3};
    }
    levels.push(level);
   }
