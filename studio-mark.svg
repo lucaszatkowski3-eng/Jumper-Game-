@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+<title>Casual Games Studio</title>
+<defs>
+ <linearGradient id="portal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a8f0bd"/><stop offset="1" stop-color="#4bb89b"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe29a"/><stop offset="1" stop-color="#f0a94f"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#07111e" flood-opacity=".5"/></filter>
+</defs>
+<rect x="8" y="8" width="240" height="240" rx="54" fill="#12243a" stroke="#f5d17c" stroke-width="7"/>
+<path d="M53 201V120C53 77 86 43 128 43s75 34 75 77v81h-29v-81c0-27-20-48-46-48s-46 21-46 48v81Z" fill="url(#portal)" stroke="#eaf4d6" stroke-width="5" stroke-linejoin="round" filter="url(#shadow)"/>
+<path d="M89 201v-42h26v42m12 0v-62h26v62" fill="#f3bd62" stroke="#12243a" stroke-width="6" stroke-linejoin="round"/>
+<path d="m128 76 9 18 20 3-15 14 4 20-18-10-18 10 4-20-15-14 20-3Z" fill="url(#gold)" stroke="#12243a" stroke-width="5" stroke-linejoin="round"/>
+<path d="M37 213h182" stroke="#f5d17c" stroke-width="7" stroke-linecap="round"/>
+<circle cx="209" cy="48" r="8" fill="#f5d17c"/>
+<circle cx="46" cy="70" r="5" fill="#9ce7ad"/>
+</svg>
